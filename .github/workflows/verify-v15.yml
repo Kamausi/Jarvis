@@ -5,20 +5,45 @@ on:
 permissions:
   contents: read
 jobs:
-  check:
-    runs-on: ubuntu-latest
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Check dashboard and chat behavior
-        run: node release/v15/smoke.mjs
-      - name: Test ZIP staging in a temporary repository
-        run: python3 -B release/v15/test_import.py
-      - name: Verify source files
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Verify the original source and importer
         run: |
-          if test -f package-lock.json; then
-            python3 release/v15/import.py
-          else
-            python3 release/v15/import.py --partial
-          fi
+          python3 -B release/v15/import.py
+          python3 -B release/v15/test_import.py
+          node release/v15/smoke.mjs
+      - name: Install and compare dependencies with offline replay
+        run: |
+          npm ci --omit=optional --ignore-scripts --no-audit
+          node scripts/verify-dependencies.mjs
+      - run: npm run check
+      - run: npm run test:android
+      - run: npm run test:python
+      - run: npm test
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Install test dependencies
+        run: |
+          npm ci --omit=optional --ignore-scripts --no-audit
+          python3 -m venv "$RUNNER_TEMP/pw"
+          echo "$RUNNER_TEMP/pw/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/pw/bin/python" -m pip install 'playwright==1.56.0'
+          "$RUNNER_TEMP/pw/bin/python" -m playwright install --with-deps chromium webkit
+      - run: python3 tests/browser_v15.py --engine chromium
+      - run: python3 tests/browser_v15.py --engine webkit

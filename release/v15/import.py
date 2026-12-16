@@ -38,26 +38,21 @@ def verify(data, entry):
         raise SystemExit("Digest mismatch in " + entry["path"])
 
 
-def check_tree(ref, files, partial=False):
+def check_tree(ref, files):
     paths = {line.split("\t", 1)[1]: line.split()[0] for line in
              git("ls-tree", "-r", ref).decode().splitlines()}
     checked, missing = 0, []
     for name, entry in files.items():
-        if name not in paths or (partial and name == "package.json"):
+        if name not in paths:
             missing.append(name)
             continue
         if paths[name] != entry["git_mode"]:
             raise SystemExit("Unexpected git mode for " + name)
         data = git("cat-file", "blob", ref + ":" + name)
-        if partial and name == "README.md":
-            # During transfer the branch carries a warning above the original README.
-            data = data[-entry["size_bytes"]:]
         verify(data, entry)
         checked += 1
     print(f"Verified {checked} of {len(files)} release files at {ref}")
-    if partial and checked < 114:
-        raise SystemExit("Incomplete client and documentation snapshot")
-    if missing and not partial:
+    if missing:
         raise SystemExit(f"Missing {len(missing)} files including {missing[0]}")
 
 
@@ -107,12 +102,10 @@ def stage(archive, files):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    options = cli.add_mutually_exclusive_group()
-    options.add_argument("--stage", type=Path, metavar="ZIP")
-    options.add_argument("--partial", action="store_true", help="check files present during import")
+    cli.add_argument("--stage", type=Path, metavar="ZIP")
     args = cli.parse_args()
     files = inventory()
     if args.stage:
         stage(args.stage, files)
     else:
-        check_tree("HEAD", files, args.partial)
+        check_tree("HEAD", files)

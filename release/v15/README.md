@@ -4,7 +4,7 @@ The [source manifest](manifest.json) identifies the 435 tracked files in release
 
 ## Check a checkout
 
-Run `python3 release/v15/import.py` to verify every release file against the committed Git tree. Run `node release/v15/smoke.mjs` for a quick browser code check without a model download. It checks the three copies of the dashboard, parses the embedded scripts and data, then exercises arithmetic follow-ups, context expiry and task confirmation.
+Run `python3 release/v15/import.py` to verify every release file against the committed Git tree. Run `node release/v15/smoke.mjs` for a quick browser code check without a model download. It checks the three copies of the dashboard, parses the embedded scripts and data, then exercises arithmetic follow-ups, context expiry task confirmation, source verification, visual matching and regression counts. The repository list in `runtime/trust/repos.json` records candidates for review. No entry implies installation or approval.
 
 ## Restore the full source from the original ZIP
 

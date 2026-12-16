@@ -55,7 +55,7 @@ def check_tree(ref, files, partial=False):
         verify(data, entry)
         checked += 1
     print(f"Verified {checked} of {len(files)} release files at {ref}")
-    if partial and checked < 110:
+    if partial and checked < 114:
         raise SystemExit("Incomplete client and documentation snapshot")
     if missing and not partial:
         raise SystemExit(f"Missing {len(missing)} files including {missing[0]}")

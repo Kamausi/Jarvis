@@ -2,8 +2,8 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import os
+from pathlib import Path
 import re
 import subprocess
 import tempfile
@@ -12,6 +12,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = Path(__file__).with_name("manifest.json")
 MANIFEST_SHA = "27f4741dda3cfc6b6cb6b595e7d0eb66a926a2dc76a4a754f01e12f5de541b94"
+ARCHIVE_SIZE = 65328883
 ARCHIVE_SHA = "d43ef4a15bbd2b1abcda9b2f54589b38c22eebe30c3392bdf1ad5df11a9c1d8f"
 BRANCH = "release/v15"
 
@@ -42,14 +43,20 @@ def check_tree(ref, files, partial=False):
              git("ls-tree", "-r", ref).decode().splitlines()}
     checked, missing = 0, []
     for name, entry in files.items():
-        if name not in paths or (partial and name in {"README.md", "package.json"}):
+        if name not in paths or (partial and name == "package.json"):
             missing.append(name)
             continue
         if paths[name] != entry["git_mode"]:
             raise SystemExit("Unexpected git mode for " + name)
-        verify(git("cat-file", "blob", ref + ":" + name), entry)
+        data = git("cat-file", "blob", ref + ":" + name)
+        if partial and name == "README.md":
+            # During transfer the branch carries a warning above the original README.
+            data = data[-entry["size_bytes"]:]
+        verify(data, entry)
         checked += 1
     print(f"Verified {checked} of {len(files)} release files at {ref}")
+    if partial and checked < 110:
+        raise SystemExit("Incomplete client and documentation snapshot")
     if missing and not partial:
         raise SystemExit(f"Missing {len(missing)} files including {missing[0]}")
 
@@ -61,8 +68,9 @@ def stage(archive, files):
         raise SystemExit("Start with a clean checkout and keep the ZIP outside it")
     # A Git export can be wrapped in a top-level directory. Only names from
     # the pinned inventory can reach the index. Never extract or run ZIP code.
-    if archive.stat().st_size != 65328883 or digest(archive.read_bytes()) != ARCHIVE_SHA:
+    if archive.stat().st_size != ARCHIVE_SIZE or digest(archive.read_bytes()) != ARCHIVE_SHA:
         raise SystemExit("Expected the original Autonomous Core v15 ZIP")
+    original = git("rev-parse", "HEAD")
     updates = []
     with ZipFile(archive) as z:
         names = [info.filename for info in z.infolist() if not info.is_dir()]
@@ -87,7 +95,9 @@ def stage(archive, files):
         temp_git("update-index", "--index-info", data="".join(updates).encode())
         tree = temp_git("write-tree").decode().strip()
         check_tree(tree, files)
-    if git("status", "--porcelain"):
+    if (git("rev-parse", "HEAD") != original or
+            git("branch", "--show-current").decode().strip() != BRANCH or
+            git("status", "--porcelain", "--ignored")):
         raise SystemExit("Checkout changed during verification")
     git("read-tree", "-m", "-u", "HEAD", tree)
     if git("write-tree").decode().strip() != tree:

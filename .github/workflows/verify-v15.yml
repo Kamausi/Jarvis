@@ -13,6 +13,8 @@ jobs:
           persist-credentials: false
       - name: Check dashboard and chat behavior
         run: node release/v15/smoke.mjs
+      - name: Test ZIP staging in a temporary repository
+        run: python3 -B release/v15/test_import.py
       - name: Verify source files
         run: |
           if test -f package-lock.json; then

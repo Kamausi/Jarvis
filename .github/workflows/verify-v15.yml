@@ -24,10 +24,12 @@ jobs:
         run: |
           npm ci --omit=optional --ignore-scripts --no-audit
           node scripts/verify-dependencies.mjs
-      - name: Set up Python image and data-task dependencies
+      - name: Set up image, voice and data-task dependencies
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
           python3 -m venv "$RUNNER_TEMP/host-tests"
-          "$RUNNER_TEMP/host-tests/bin/python" -m pip install 'Pillow==12.2.0' -r runtime/data-tasks/requirements.txt
+          "$RUNNER_TEMP/host-tests/bin/python" -m pip install 'Pillow==12.2.0' -r runtime/data-tasks/requirements.txt -r runtime/voice/requirements.txt
           echo "$RUNNER_TEMP/host-tests/bin" >> "$GITHUB_PATH"
       - run: npm run check
       - run: npm run test:android

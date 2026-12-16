@@ -1,0 +1,22 @@
+name: Verify JARVIS v15
+on:
+  push:
+    branches: [release/v15]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check dashboard and chat behavior
+        run: node release/v15/smoke.mjs
+      - name: Verify source files
+        run: |
+          if test -f package-lock.json; then
+            python3 release/v15/import.py
+          else
+            python3 release/v15/import.py --partial
+          fi

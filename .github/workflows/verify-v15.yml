@@ -9,10 +9,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
       - name: Verify the original source and importer
@@ -24,6 +24,11 @@ jobs:
         run: |
           npm ci --omit=optional --ignore-scripts --no-audit
           node scripts/verify-dependencies.mjs
+      - name: Set up Python image and data-task dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/host-tests"
+          "$RUNNER_TEMP/host-tests/bin/python" -m pip install 'Pillow==12.2.0' -r runtime/data-tasks/requirements.txt
+          echo "$RUNNER_TEMP/host-tests/bin" >> "$GITHUB_PATH"
       - run: npm run check
       - run: npm run test:android
       - run: npm run test:python
@@ -32,10 +37,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
       - name: Install test dependencies

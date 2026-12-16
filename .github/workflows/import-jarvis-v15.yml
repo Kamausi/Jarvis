@@ -1,0 +1,35 @@
+name: Import verified JARVIS OS v15 source
+on:
+  push:
+    branches: [release/v15]
+    paths: [.github/workflows/import-jarvis-v15.yml]
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'Kamausi/Jarvis' && github.event.before == 'a5d9c661c769575750d3f331f5024b8bfa29f5d4'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the release and stage only the verified manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/source.zip"
+          curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location \
+            --retry 3 --max-time 180 --max-filesize 65328883 \
+            'https://drive.usercontent.google.com/download?id=1jj6domCr5CE87lfQpU6O1CGp7ChiFdpJ&export=download&confirm=t' \
+            --output "$archive"
+          echo 'd43ef4a15bbd2b1abcda9b2f54589b38c22eebe30c3392bdf1ad5df11a9c1d8f  '"$archive" | sha256sum --check
+          python3 -B release/v15/import.py --stage "$archive"
+      - name: Commit the verified tree to the release branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --shortstat
+          git commit -m 'Import all 435 tracked JARVIS OS v15 files from 547aae640676'
+          python3 -B release/v15/import.py
+          git push origin HEAD:refs/heads/release/v15

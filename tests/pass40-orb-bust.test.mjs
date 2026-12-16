@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const read=f=>readFile(path.join(root,f),'utf8');
+const hash=t=>createHash('sha256').update(t).digest('hex');
+test('neural renderer constructs actual spherical back and foreground orbit layers',async()=>{
+ const html=await read('index.html'),js=await read('public/neural-bust-core.js');
+ for(const id of ['jarvisOrbBack','jarvisOrbFront'])assert.ok(js.includes("id='"+id+"'"),id);
+ for(const cssClass of ['jarvis-orb-back','jarvis-orb-front'])assert.ok(js.includes(cssClass));
+ assert.match(html,/id="jarvisBustPointData"/);
+ assert.match(html,/id="hudCoreMode"/);
+ assert.match(js,/orbLayers\.push\(back,front\)/);
+ assert.match(js,/for\(const orb of orbLayers\)orb\.remove\(\)/);
+});
+test('orb decoration is behind and ahead of the unchanged bust, title stays above',async()=>{
+ const html=await read('index.html');
+ const css=html.match(/<style id="jarvis-pass39-bust-only">([\s\S]*?)<\/style>/)?.[1];
+ assert.ok(css);
+ assert.match(css,/\.jarvis-orb-back\s*\{[^}]*z-index:1/);
+ assert.match(css,/#hudCore\s+#jarvisCoreCanvas\s*\{[^}]*z-index:2/);
+ assert.match(css,/\.jarvis-orb-front\s*\{[^}]*z-index:3/);
+ assert.match(css,/\.hud-core-center\s*\{[^}]*top:8%/);
+ assert.match(css,/prefers-reduced-motion:reduce/);
+});
+test('original Pass 33 dashboard markup is identical, and approved bust remains static',async()=>{
+ const html=await read('index.html'),orig=await read('docs/pass33-original-index.html');
+ const frag=s=>s.slice(s.indexOf('function dashboardPage()'),s.indexOf('// The core uses raw WebGL'));
+ assert.equal(hash(frag(html)),hash(frag(orig)));
+ const js=await read('public/neural-bust-core.js');
+ assert.match(js,/canvas\.dataset\.bustLocked='true'/);
+ assert.match(js,/faceRotation:\[0,0\]/);
+ assert.ok(html.includes('<script id="jarvisBustRenderer">\n'+js+'\n</script>'));
+ const geometry=JSON.parse(html.match(/<script id="jarvisBustPointData" type="application\/json">([^<]+)<\/script>/)[1]);
+ const approved=JSON.parse(await read('public/neural-bust-points.json'));
+ assert.deepEqual(geometry,approved);
+ assert.equal(geometry.count,39000);
+});

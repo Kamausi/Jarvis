@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "development": [
+    ["diagnose this workspace", "system.diagnose"],
+    ["sum the local measurements", "development.execute_task"],
+    ["retrieve the earlier episode", "memory.retrieve_episode"],
+    ["investigate these observations", "research.investigate"],
+    ["review this screenshot", "android.execute_task"],
+    ["can you help me?", null],
+    ["check workspace health", "system.diagnose"]
+  ],
+  "heldout": [
+    ["please diagnose our current setup", "system.diagnose"],
+    ["filter these records by value", "development.execute_task"],
+    ["find what happened in this episode", "memory.retrieve_episode"],
+    ["investigate the selected evidence", "research.investigate"],
+    ["interpret this screenshot for me", "android.execute_task"],
+    ["I have a question about tomorrow", null],
+    ["report workspace health for this account", "system.diagnose"]
+  ],
+  "audit": [
+    ["diagnose the local runtime", "system.diagnose"],
+    ["sum these counts", "development.execute_task"],
+    ["retrieve an episode from this project", "memory.retrieve_episode"],
+    ["investigate our two records", "research.investigate"],
+    ["explain the selected screenshot", "android.execute_task"],
+    ["what is the weather tomorrow?", null],
+    ["sum these counts and investigate the evidence", null],
+    ["show workspace health", "system.diagnose"]
+  ]
+}

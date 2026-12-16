@@ -1,0 +1,4 @@
+
+> jarvis-os-consolidated@0.33.0 check
+> node --check src/server.js && node --check src/apps-api.mjs && node --check src/apps-core.mjs && node --check src/download-api.mjs && node --check src/intelligence-api.mjs
+

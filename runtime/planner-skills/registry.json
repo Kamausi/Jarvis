@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "active": ["status-read@1", "note-read@1", "document-read@1", "project-read@1", "task-read@1", "time-read@1"],
+  "skills": [
+    {"id":"read-scope","version":1,"terms":[],"tools":[],"requires":[],"text":"Use the selected service's typed reads. Check that the tool's declared arguments can identify the requested record. If a required identifier is missing, obtain it from a verified preceding read or decline the proposal."},
+    {"id":"status-read","version":1,"terms":["status","health","ready","readiness","service"],"tools":["get_info","get_status"],"requires":["read-scope@1"],"text":"For a health question, request the status or information tool once. Verify a readiness field only when the output schema declares it."},
+    {"id":"note-read","version":1,"terms":["note","notes","memo"],"tools":["list_notes","search_notes","get_note"],"requires":["read-scope@1"],"text":"Locate the named note in the selected service. If an exact match supplies its ID, bind the returned ID to the note reader. Preserve the requested project scope. Never invent a match to fill a required argument."},
+    {"id":"document-read","version":1,"terms":["document","documents","file","files"],"tools":["list_documents","search_documents","get_document"],"requires":["read-scope@1"],"text":"Resolve an explicitly requested document using its declared search or list method. Bind a structured document identifier before requesting its contents. If no method can establish the requested identity, decline."},
+    {"id":"project-read","version":1,"terms":["project","projects","workspace"],"tools":["list_projects","get_project"],"requires":["read-scope@1"],"text":"Use the named project or its exact identifier. Retrieve only the project fields needed for the goal. A result from another workspace cannot supply a project identifier."},
+    {"id":"task-read","version":1,"terms":["task","tasks","todo","queue"],"tools":["list_tasks","get_task"],"requires":["read-scope@1"],"text":"Resolve the requested task through the advertised task list or its exact ID. Inspect its status with a read. A question about a task does not authorize a change to the task."},
+    {"id":"time-read","version":1,"terms":["time","clock","timezone","date"],"tools":["get_time"],"requires":["read-scope@1"],"text":"Read the clock for the requested timezone if the tool accepts one. Do not infer a location or silently substitute another timezone."}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "jarvis-os-mcp-workbench",
+  "private": true,
+  "version": "0.38.0",
+  "type": "module",
+  "engines": {
+    "node": "^22.24.0 || ^24.24.0 || ^26.15.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "python test/browser_check.py",
+    "demo:mcp": "node integration/demo-mcp-server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.5.0"
+  },
+  "description": "JARVIS OS Pass 38 local-first MCP tool workflow orchestrator"
+}

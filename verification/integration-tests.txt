@@ -1,0 +1,178 @@
+
+> jarvis-os-consolidated@0.33.0 test:pass38
+> node --test tests/pass38-dashboard-preservation.test.mjs extensions/pass38/test/*.test.mjs
+
+TAP version 13
+# Subtest: local MCP protocol fixture initializes and advertises only a read-only tool
+ok 1 - local MCP protocol fixture initializes and advertises only a read-only tool
+  ---
+  duration_ms: 42.038395
+  type: 'test'
+  ...
+# Subtest: config refuses unsafe URLs and arbitrary names
+ok 2 - config refuses unsafe URLs and arbitrary names
+  ---
+  duration_ms: 1.533393
+  type: 'test'
+  ...
+# Subtest: policy is deny-by-default except explicitly read-only tools
+ok 3 - policy is deny-by-default except explicitly read-only tools
+  ---
+  duration_ms: 0.194504
+  type: 'test'
+  ...
+# Subtest: one-time approvals bind server, tool and exact arguments
+ok 4 - one-time approvals bind server, tool and exact arguments
+  ---
+  duration_ms: 0.529498
+  type: 'test'
+  ...
+# Subtest: registry entries do not imply configured connectivity
+ok 5 - registry entries do not imply configured connectivity
+  ---
+  duration_ms: 0.287634
+  type: 'test'
+  ...
+# Subtest: tool content is bounded and avoids leaking binary/base64
+ok 6 - tool content is bounded and avoids leaking binary/base64
+  ---
+  duration_ms: 0.379152
+  type: 'test'
+  ...
+# Subtest: configured trusted read-only tool names must be explicit and validated
+ok 7 - configured trusted read-only tool names must be explicit and validated
+  ---
+  duration_ms: 0.982823
+  type: 'test'
+  ...
+# Subtest: configured connection starts unverified and tool list requires handshake
+ok 8 - configured connection starts unverified and tool list requires handshake
+  ---
+  duration_ms: 51.828204
+  type: 'test'
+  ...
+# Subtest: one-time approval only works after mutation mode is enabled
+ok 9 - one-time approval only works after mutation mode is enabled
+  ---
+  duration_ms: 26.477241
+  type: 'test'
+  ...
+# Subtest: cross-origin request is blocked and token authentication is required
+ok 10 - cross-origin request is blocked and token authentication is required
+  ---
+  duration_ms: 5.897086
+  type: 'test'
+  ...
+# Subtest: sensitive tools cannot be approved without an administrator passphrase
+ok 11 - sensitive tools cannot be approved without an administrator passphrase
+  ---
+  duration_ms: 7.416798
+  type: 'test'
+  ...
+# Subtest: existing JARVIS application can be mounted without replacing the workbench
+ok 12 - existing JARVIS application can be mounted without replacing the workbench
+  ---
+  duration_ms: 16.623156
+  type: 'test'
+  ...
+# Subtest: tool integration never injects links into the original dashboard or navigation
+ok 13 - tool integration never injects links into the original dashboard or navigation
+  ---
+  duration_ms: 14.460173
+  type: 'test'
+  ...
+# Subtest: Pass 38 workbench and neural bust are served as standalone assets
+ok 14 - Pass 38 workbench and neural bust are served as standalone assets
+  ---
+  duration_ms: 2.469475
+  type: 'test'
+  ...
+# Subtest: HTTP task create, start, inspect, list, persist and complete
+ok 15 - HTTP task create, start, inspect, list, persist and complete
+  ---
+  duration_ms: 84.872913
+  type: 'test'
+  ...
+# Subtest: HTTP approval cannot bypass mutation policy or passphrase
+ok 16 - HTTP approval cannot bypass mutation policy or passphrase
+  ---
+  duration_ms: 57.628173
+  type: 'test'
+  ...
+# Subtest: HTTP rejects arbitrary unconfigured servers and unknown task ids
+ok 17 - HTTP rejects arbitrary unconfigured servers and unknown task ids
+  ---
+  duration_ms: 4.581882
+  type: 'test'
+  ...
+# Subtest: rejects missing connections, duplicate ids, malformed args and oversized plans
+ok 18 - rejects missing connections, duplicate ids, malformed args and oversized plans
+  ---
+  duration_ms: 1.974719
+  type: 'test'
+  ...
+# Subtest: runs multi-step read-only plans serially and persists results
+ok 19 - runs multi-step read-only plans serially and persists results
+  ---
+  duration_ms: 25.664897
+  type: 'test'
+  ...
+# Subtest: unknown tools fail closed before invocation
+ok 20 - unknown tools fail closed before invocation
+  ---
+  duration_ms: 21.226861
+  type: 'test'
+  ...
+# Subtest: mutation steps wait for explicit passphrase approval, then run once
+ok 21 - mutation steps wait for explicit passphrase approval, then run once
+  ---
+  duration_ms: 30.548954
+  type: 'test'
+  ...
+# Subtest: mutation remains blocked when mutation policy is disabled
+ok 22 - mutation remains blocked when mutation policy is disabled
+  ---
+  duration_ms: 15.37573
+  type: 'test'
+  ...
+# Subtest: interrupted execution is not replayed automatically after restart
+ok 23 - interrupted execution is not replayed automatically after restart
+  ---
+  duration_ms: 24.290458
+  type: 'test'
+  ...
+# Subtest: cancel prevents additional steps and restores cancelled state
+ok 24 - cancel prevents additional steps and restores cancelled state
+  ---
+  duration_ms: 9.396124
+  type: 'test'
+  ...
+# (node:4059) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Only approved neural canvas renderer changes from locked Pass 33 source
+ok 25 - Only approved neural canvas renderer changes from locked Pass 33 source
+  ---
+  duration_ms: 14.470063
+  type: 'test'
+  ...
+# Subtest: integrated dashboard, separate full bust, and workbench serve without replacing each other
+ok 26 - integrated dashboard, separate full bust, and workbench serve without replacing each other
+  ---
+  duration_ms: 59.351913
+  type: 'test'
+  ...
+# Subtest: agent API proxy stays loopback, forwards token, blocks cross-origin writes
+ok 27 - agent API proxy stays loopback, forwards token, blocks cross-origin writes
+  ---
+  duration_ms: 22.143654
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 407.439361

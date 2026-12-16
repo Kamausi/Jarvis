@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Browser training lab · JARVIS</title><style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#07120f;color:#edf8f4}
+*{box-sizing:border-box}body{margin:0}main{width:min(100% - 2rem,58rem);margin:auto;padding:1.5rem 0 3rem}
+a{color:#64e6b1}h1{line-height:1.15;margin:.55rem 0 .75rem}h2{font-size:1.15rem;margin:0 0 .55rem}p{margin:.35rem 0 .7rem}
+section,details{border:1px solid #345144;border-radius:.65rem;padding:1rem;margin:1rem 0;background:#0c1c16}
+.row{display:flex;align-items:end;gap:.65rem;flex-wrap:wrap}.row>*{min-width:0}label{display:grid;color:#afc7bc;gap:.2rem}
+select,input,button{border:1px solid #476155;border-radius:.4rem;background:#172b22;color:#edf8f4;font:inherit;min-height:2.75rem;padding:.4rem .7rem;max-width:100%}
+button,summary{cursor:pointer}button:hover,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #51e6a9;outline-offset:2px}
+button.primary{background:#71ecaf;color:#0b2116;border-color:#71ecaf;font-weight:650}button:disabled{opacity:.55;cursor:default}
+nav,.actions{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}button[aria-pressed=true]{border-color:#74e9b1;box-shadow:inset 0 -2px #74e9b1}
+#score{color:#8bedbc}#notice{color:#f0d6a4}#trace{max-height:12rem;overflow:auto}li{margin:.25rem 0}
+pre{background:#06100c;padding:.65rem;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:.35rem;font-size:.82rem}
+</style></head><body><main><a href="/">Back to JARVIS</a><h1>Browser training lab</h1>
+<p>Practice on synthetic project records. Actions and scores stay in this browser.</p>
+<form id="setup" class="row"><label>Scenario<select id="scenario"><option value="note">Pin a note</option><option value="queue">Triage a task</option><option value="handoff">Handle a changed request</option></select></label>
+<label>Task seed<input type="number" id="seed" min="1" max="999999" value="17" required></label><button type="submit">Start a new run</button></form>
+<section aria-labelledby="goalHeading"><h2 id="goalHeading">Current goal</h2><p id="goal"></p><p id="score" role="status"></p></section>
+<section aria-labelledby="workspace"><h2 id="workspace">Project workspace</h2><nav id="projects" aria-label="Projects"></nav><h3 id="recordsHeading"></h3><div id="records" class="actions"></div>
+<p id="selected"></p><div id="controls" class="actions"></div><p id="notice" aria-live="polite"></p></section>
+<details><summary>Accessible observation and trace</summary><pre id="observation"></pre><ol id="trace"></ol></details>
+<div class="row"><button type="button" id="export">Export trace</button><label>Replay a trace<input id="import" type="file" accept="application/json,.json"></label></div>
+<p id="status" role="status"></p><noscript>Enable JavaScript to run the local training lab.</noscript>
+</main><script type="module" src="./browser-lab.mjs"></script></body></html>

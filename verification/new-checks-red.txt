@@ -1,0 +1,195 @@
+TAP version 13
+# Subtest: sphere fills at least 90 percent of the available dimension and is vertically centered
+not ok 1 - sphere fills at least 90 percent of the available dimension and is vertically centered
+  ---
+  duration_ms: 3.588108
+  type: 'test'
+  location: '/mnt/data/JARVIS_OS_Pass51_Emerald_Core/tests/pass51-emerald-core.test.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: '{"w":360,"h":420,"dpr":1,"cx":180,"cy":226.3,"radius":149.04}'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/JARVIS_OS_Pass51_Emerald_Core/tests/pass51-emerald-core.test.mjs:17:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: fuller sphere retains centered orbital planes and safe horizontal endpoints
+not ok 2 - fuller sphere retains centered orbital planes and safe horizontal endpoints
+  ---
+  duration_ms: 1.739261
+  type: 'test'
+  location: '/mnt/data/JARVIS_OS_Pass51_Emerald_Core/tests/pass51-emerald-core.test.mjs:22:1'
+  failureType: 'testCodeFailure'
+  error: 'Ring does not clip'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/JARVIS_OS_Pass51_Emerald_Core/tests/pass51-emerald-core.test.mjs:27:11)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: micro-field contains thousands of deterministic, surface-anchored and spherical points
+not ok 3 - micro-field contains thousands of deterministic, surface-anchored and spherical points
+  ---
+  duration_ms: 1.077774
+  type: 'test'
+  location: '/mnt/data/JARVIS_OS_Pass51_Emerald_Core/tests/pass51-emerald-core.test.mjs:33:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'object'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'object'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/JARVIS_OS_Pass51_Emerald_Core/tests/pass51-emerald-core.test.mjs:34:27)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: micro-field evolves without rotating the facial pose
+not ok 4 - micro-field evolves without rotating the facial pose
+  ---
+  duration_ms: 0.736941
+  type: 'test'
+  location: '/mnt/data/JARVIS_OS_Pass51_Emerald_Core/tests/pass51-emerald-core.test.mjs:51:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'object'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'object'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/JARVIS_OS_Pass51_Emerald_Core/tests/pass51-emerald-core.test.mjs:52:27)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: face emission separates high-lit planes from recesses without flattening the entire face
+not ok 5 - face emission separates high-lit planes from recesses without flattening the entire face
+  ---
+  duration_ms: 0.911744
+  type: 'test'
+  location: '/mnt/data/JARVIS_OS_Pass51_Emerald_Core/tests/pass51-emerald-core.test.mjs:58:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'object'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'object'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/JARVIS_OS_Pass51_Emerald_Core/tests/pass51-emerald-core.test.mjs:59:27)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: eye flare is horizontal and substantially wider than the preserved aperture
+not ok 6 - eye flare is horizontal and substantially wider than the preserved aperture
+  ---
+  duration_ms: 1.311596
+  type: 'test'
+  location: '/mnt/data/JARVIS_OS_Pass51_Emerald_Core/tests/pass51-emerald-core.test.mjs:64:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'object'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'object'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/JARVIS_OS_Pass51_Emerald_Core/tests/pass51-emerald-core.test.mjs:65:27)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: emerald palette is scoped to the neural panel, not the entire application
+not ok 7 - emerald palette is scoped to the neural panel, not the entire application
+  ---
+  duration_ms: 13.497143
+  type: 'test'
+  location: '/mnt/data/JARVIS_OS_Pass51_Emerald_Core/tests/pass51-emerald-core.test.mjs:70:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(css)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/JARVIS_OS_Pass51_Emerald_Core/tests/pass51-emerald-core.test.mjs:72:92)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: surface coordinates and sample normals remain byte-for-byte unchanged
+ok 8 - surface coordinates and sample normals remain byte-for-byte unchanged
+  ---
+  duration_ms: 1.502585
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 1
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 85.902882

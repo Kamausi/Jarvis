@@ -1,0 +1,8 @@
+{
+  "name": "theta-mlp-candidate-10.safetensors",
+  "family": "mlp",
+  "correct": 136,
+  "heldOut": 160,
+  "accuracy": 0.85,
+  "sha256": "f6c73ebfe4bacaf5190928e8c04b3bcf7e10d9102687a26b6bafc32fc0bfa9ae"
+}

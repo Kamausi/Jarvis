@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#050b0b"><title>JARVIS OS · Agent Workbench / 38</title><style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e7f5ec;background:#060b0b;--bg:#060b0b;--panel:#0e1716;--border:#23342d;--sub:#95aca2;--green:#b8f58a;--mint:#70dbb0;--yellow:#f4c77f;--red:#eab0a0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:3px}a{color:inherit;text-decoration:none}
+.shell{display:flex;min-height:100vh}.sidebar{width:254px;min-width:254px;background:#091110;border-right:1px solid var(--border);padding:30px 17px;display:flex;flex-direction:column;gap:35px;position:sticky;top:0;height:100vh}.logo{display:flex;align-items:center;gap:12px;padding:0 9px}.mark{width:39px;height:39px;border:1px solid #528861;border-radius:12px;display:grid;place-items:center;font-size:21px;color:var(--green);box-shadow:inset 0 0 22px #aafa7d18}.logo strong{font-size:15px;letter-spacing:.23em;display:block}.logo small{font:9px/2 ui-monospace,monospace;color:var(--sub);letter-spacing:.12em;display:block}.nav{display:grid;gap:6px}.nav button,.mobile-nav button{background:transparent;color:var(--sub);border:1px solid transparent;border-radius:11px;padding:13px 15px;text-align:left;display:flex;align-items:center;gap:12px;font-size:13px;width:100%}.nav button:hover,.nav button[aria-current="page"]{background:#18271e;color:#e7ffe6;border-color:#2d5135}.nav .glyph{font-size:17px;width:22px;text-align:center}.railbottom{margin-top:auto;font:10px/1.65 ui-monospace,monospace;color:var(--sub);border:1px solid var(--border);border-radius:12px;padding:14px}.light{width:7px;height:7px;border-radius:50%;display:inline-block;background:#749088;margin-right:8px}.light.ready{background:var(--green);box-shadow:0 0 11px #b8f58a}.workarea{flex:1;min-width:0;background:radial-gradient(ellipse at 50% -15%,#17362a 0,transparent 37%),var(--bg);padding:38px clamp(20px,4vw,62px) 75px;max-width:1650px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:35px}.eyebrow{font:11px ui-monospace,monospace;color:var(--mint);letter-spacing:.20em;text-transform:uppercase}.subtitle{font-size:13px;color:var(--sub)}.status{border:1px solid var(--border);background:#12201a;padding:11px 14px;border-radius:999px;color:#bddcc6;font:11px ui-monospace,monospace;white-space:nowrap}.heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px;flex-wrap:wrap}h1{font-weight:680;letter-spacing:-.06em;font-size:clamp(32px,4.3vw,56px);line-height:1.04;margin:12px 0}h1 em{font-style:normal;color:var(--green)}.heading p{font-size:13px;color:var(--sub);max-width:550px;line-height:1.7;margin:0}.metricgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 23px}.metric,.panel,.server-card,.notice{background:linear-gradient(145deg,#111d19,#0a1212);border:1px solid var(--border);border-radius:17px}.metric{padding:21px}.metric small{display:block;color:var(--sub);font:10px ui-monospace,monospace;letter-spacing:.1em}.metric b{display:block;font:33px ui-monospace,monospace;margin:12px 0 4px;color:#edf9eb}.metric span{display:block;color:#84c6a1;font-size:11px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:24px 0 18px}.search{flex:1;min-width:230px;position:relative}.search input,.select,.jsoninput{width:100%;color:#e9fff1;background:#0b1412;border:1px solid #294033;border-radius:12px;padding:13px 14px;outline:none}.search input{padding-left:40px}.search:before{content:'⌕';position:absolute;left:15px;top:6px;color:var(--mint);font-size:25px}.select{width:min(260px,100%);color:#b9d7c3}.btn{border:1px solid #315642;background:#192b20;color:#d9fbe4;border-radius:10px;padding:12px 17px;font-size:12px;font-weight:650;white-space:nowrap}.btn:hover{background:#274331}.btn.primary{background:var(--green);color:#102416;border-color:var(--green)}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.sm{padding:9px 12px;font-size:11px}.btn.danger{border-color:#774e41;color:#ffcebf;background:#2b1b17}.pill{font:10px ui-monospace,monospace;border:1px solid #3b5846;border-radius:999px;padding:7px 10px;color:#9bdbb1;white-space:nowrap}.pill.gray{color:#a5b8ac;border-color:#41524a}.pill.gold{color:var(--yellow);border-color:#655538}.server-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.server-card{padding:19px;display:flex;flex-direction:column;gap:12px;min-height:200px}.server-card:hover{border-color:#3f7052}.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.server-icon{width:34px;height:34px;display:grid;place-items:center;background:#1b3024;border:1px solid #32513a;border-radius:10px;color:var(--green);font-size:17px}.server-card h3{font-size:15px;letter-spacing:-.025em;margin:0;overflow-wrap:anywhere}.server-card p{color:var(--sub);font-size:12px;line-height:1.5;margin:0;flex:1}.card-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.card-actions a{font-size:11px;color:var(--mint);text-decoration:underline;text-underline-offset:3px}.panel{padding:21px;margin-top:18px}.panel h2{font-weight:600;font-size:18px;margin:0 0 10px;letter-spacing:-.025em}.panel p{font-size:13px;color:var(--sub);line-height:1.7}.notice{padding:16px 18px;color:#bad9cb;font-size:12px;line-height:1.7;margin:16px 0}.notice strong{color:var(--green)}.boxrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.event{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--border);padding:15px 4px;font-size:12px;color:#afc5b8}.event time{font:10px ui-monospace,monospace;color:#6e917d}.hidden{display:none!important}.emptystate{border:1px dashed #335445;border-radius:14px;padding:40px 18px;text-align:center;color:var(--sub);font-size:13px}.neural{width:100%;height:min(72vh,680px);border:1px solid var(--border);border-radius:15px;background:#030806}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.code{font:11px/1.8 ui-monospace,monospace;color:#b4dbc2;white-space:pre-wrap;overflow-wrap:anywhere;background:#091510;border:1px solid var(--border);padding:16px;border-radius:10px}.message{font-size:12px;color:#b9eed1;min-height:22px}.mobile-nav{display:none}dialog{border:1px solid #436a4a;border-radius:18px;background:#0c1612;color:#e6f5e9;width:min(520px,calc(100vw - 25px));padding:24px;box-shadow:0 25px 120px #000b}dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}dialog h2{font-size:20px;margin:0 0 10px}dialog p{font-size:12px;line-height:1.65;color:var(--sub)}dialog .jsoninput{min-height:140px;resize:vertical;font:12px/1.6 ui-monospace,monospace;margin:9px 0}dialog .actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:9px;margin-top:14px}.toolrow{border:1px solid var(--border);border-radius:13px;padding:14px;margin-top:12px}.toolrow strong{font-size:13px}.toolrow p{margin:7px 0 11px}.toolrow .boxrow{align-items:center}.sec-header{margin:22px 0 14px;font-size:11px;letter-spacing:.12em;color:#7bbaa0;font-family:ui-monospace,monospace}footer{margin:50px 0 0;color:#678474;font:10px ui-monospace,monospace;letter-spacing:.08em}.inline-link{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1200px){.server-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:900px){.sidebar{width:204px;min-width:204px}.workarea{padding:28px 20px 70px}}@media(max-width:650px){.sidebar{display:none}.workarea{padding:22px 16px 115px}.top{margin-bottom:20px}.server-grid{grid-template-columns:1fr}.metric{padding:15px}.metric b{font-size:25px}.metric small{font-size:9px}.heading{margin-bottom:16px}.toolbar{margin-top:17px}.search,.select{min-width:100%;width:100%}.mobile-nav{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:20;background:#091210f2;border-top:1px solid var(--border);justify-content:space-around;padding:9px 4px max(9px,env(safe-area-inset-bottom));backdrop-filter:blur(15px)}.mobile-nav button{width:auto;display:block;text-align:center;padding:8px 10px;font-size:10px}.mobile-nav button[aria-current="page"]{color:var(--green);background:#203723}.pair{grid-template-columns:1fr}.neural{height:70vh}}
+
+.joblayout{align-items:start;margin-top:24px}.joblabel{display:block;margin:17px 0 9px;color:var(--mint);font:10px ui-monospace,monospace;letter-spacing:.12em}.planinput{min-height:230px;line-height:1.65;font-size:12px;width:100%;resize:vertical}.jobrows{max-height:390px;overflow:auto;display:grid;gap:8px}.jobrow{display:grid;gap:8px;cursor:pointer;text-align:left;width:100%;background:#10201a;border:1px solid #2c4235;border-radius:12px;padding:13px;color:#e3f6e7}.jobrow[aria-pressed="true"],.jobrow:hover{background:#1a3024;border-color:#7bc99b}.jobrow .boxrow{gap:9px}.jobrow strong{font-size:13px}.jobrow small{color:var(--sub)}.jobdetail{margin-top:17px}.jobsteps{display:grid;gap:9px}.jobstep{background:#101e18;border:1px solid var(--border);border-radius:11px;padding:14px}.jobstep .boxrow strong{overflow-wrap:anywhere}.jobstep .subtitle{margin:8px 0}.jobstep pre{font:11px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#a1cabc;max-height:160px;overflow:auto}.job-actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.job-actions .btn{min-height:40px}.taskbadge{text-transform:uppercase;letter-spacing:.07em;font:9px ui-monospace,monospace}.taskbadge[data-status="completed"]{color:var(--green)}.taskbadge[data-status="failed"],.taskbadge[data-status="blocked"]{color:var(--red)}.taskbadge[data-status="awaiting_approval"],.taskbadge[data-status="interrupted"]{color:var(--yellow)}.task-progress{height:5px;background:#213229;border-radius:8px;overflow:hidden;margin:10px 0}.task-progress div{height:100%;background:var(--green);border-radius:8px}.approvalbox{padding:13px;border:1px solid #765c37;background:#2b2115;border-radius:11px;margin:13px 0}.approvalbox input{display:block;width:100%;margin:9px 0;padding:12px;color:white;background:#171810;border:1px solid #685532;border-radius:9px}button:disabled{opacity:.5;cursor:not-allowed}@media(max-width:650px){.mobile-nav button{padding:7px 5px;min-width:0;font-size:9px}.planinput{min-height:180px}}
+</style></head><body>
+<div class="shell"><aside class="sidebar"><div class="logo"><div class="mark">⌘</div><div><strong>JARVIS OS</strong><small>INTELLIGENCE / 38</small></div></div><nav class="nav" aria-label="Workbench navigation"><button data-page="catalog" aria-current="page"><span class="glyph">▦</span> MCP Catalog</button><button data-page="connections"><span class="glyph">⌁</span> Connections</button><button data-page="jobs"><span class="glyph">⟁</span> Agent Tasks</button><button data-page="activity"><span class="glyph">◷</span> Activity</button><button data-page="neural"><span class="glyph">✳</span> Neural Core</button><button data-page="setup"><span class="glyph">⚙</span> Setup Center</button></nav><div class="railbottom"><div><span class="light" id="readyDot"></span><span id="leftStatus">Checking gateway</span></div><div style="margin-top:10px">APPROVALS / DENY BY DEFAULT</div><div>NETWORK / LOCAL FIRST</div></div></aside>
+<main class="workarea"><div class="top"><div class="eyebrow">SYSTEM / INTEGRATIONS / MCP</div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><a class="btn sm" id="openJarvis" href="/" hidden>← JARVIS APP</a><div class="status" id="gatewayStatus">GATEWAY CHECKING</div></div></div>
+<section data-view="catalog"><div class="heading"><div><div class="eyebrow">01 / SERVER DISCOVERY</div><h1>Connect <em>anything.</em><br>Control everything.</h1><p>Discover MCP servers, configure connections, inspect available tools, and authorize execution—without mixing listings with active integrations.</p></div></div><div class="metricgrid"><div class="metric"><small>REFERENCE ENTRIES</small><b id="catalogCount">07</b><span>Confirmed examples</span></div><div class="metric"><small>CONFIGURED</small><b id="configuredCount">00</b><span>Server-side connections</span></div><div class="metric"><small>LIVE VERIFIED</small><b id="liveCount">00</b><span>Successful handshakes</span></div></div><div class="toolbar"><label class="search"><span class="hidden">Search servers</span><input id="query" type="search" placeholder="Search integrations or registry…" autocomplete="off" aria-label="Search MCP catalog"></label><select class="select" id="category" aria-label="Filter categories"><option value="all">All categories</option></select><button class="btn primary" id="registrySearch">Search official registry ↗</button><button class="btn" id="browseRegistry">Browse 50 entries</button></div><div id="catalogNotice" class="notice"><strong>Real server listings, not installed tools.</strong> This starter catalog contains seven verified MCP reference implementations. Search the official registry for further integrations; configure endpoints in the trusted local gateway before trying to run tools.</div><div class="server-grid" id="serverGrid"></div><div id="emptyCatalog" class="emptystate hidden">No matching servers. Try the official registry search.</div><div class="boxrow" style="margin-top:18px"><span id="catalogMeta" class="subtitle">7 verified references</span><button class="btn hidden" id="loadMore">Load next registry page</button></div></section>
+<section data-view="connections" class="hidden"><div class="eyebrow">02 / RUNTIME</div><h1>Trusted <em>connections.</em></h1><p class="subtitle">Only endpoints explicitly configured on the JARVIS gateway appear here.</p><div class="notice">A catalog entry is not a working connection. Select <strong>Inspect tools</strong> to perform the actual MCP handshake and discover callable tools.</div><div id="connectionRows"></div><div id="extensionInspector" aria-live="polite"></div><h2 class="sec-header">DISCOVERED TOOLS</h2><div id="toolRows" class="emptystate">Inspect a configured connection to reveal its tools and permissions.</div></section>
+<section data-view="jobs" class="hidden">
+ <div class="eyebrow">03 / DURABLE WORKFLOWS</div><h1>Agent <em>tasks.</em></h1>
+ <p class="subtitle">Create a bounded multi-step tool workflow. Steps execute sequentially, use configured MCP servers only, and pause at permission boundaries.</p>
+ <div class="notice">Review each tool and its arguments before running a workflow. Interrupted calls require an explicit resume.</div>
+ <div class="pair joblayout"><div class="panel">
+   <div class="boxrow"><h2>Task composer</h2><span class="pill gray">MAX 12 STEPS</span></div>
+   <details><summary>Draft a workflow with a local model</summary>
+   <label class="joblabel" for="plannerServer">Tool server</label><select id="plannerServer" class="jsoninput"></select>
+   <label class="joblabel" for="plannerGoal">What should the workflow find?</label><textarea id="plannerGoal" class="jsoninput" maxlength="2000" placeholder="Find a project note and read its status"></textarea>
+   <button id="proposeWorkflow" class="btn" disabled>Generate draft for review</button><p id="plannerNotice" role="status">Enable the local workflow planner on the JARVIS host.</p></details>
+   <label class="joblabel" for="planJson">WORKFLOW PLAN / JSON</label>
+   <textarea id="planJson" class="jsoninput planinput" spellcheck="false">{
+  "title": "Inspect local MCP server",
+  "steps": [
+    {
+      "id": "check_1",
+      "serverId": "demo_local",
+      "toolName": "get_info",
+      "args": {}
+    },
+    {
+      "id": "check_2",
+      "serverId": "demo_local",
+      "toolName": "get_info",
+      "args": {}
+    }
+  ]
+}</textarea>
+   <div class="toolbar"><button id="submitJob" class="btn primary">Create & run</button><button id="saveJob" class="btn">Save draft</button></div>
+   <div id="taskNotice" role="status" class="message">Start the local gateway and configure a server under Setup Center to execute tasks.</div>
+ </div><div class="panel">
+   <div class="boxrow"><h2>Execution queue</h2><button id="refreshJobs" class="btn sm">Refresh</button></div>
+   <div id="jobRows" class="jobrows"><div class="emptystate">No jobs loaded.</div></div>
+ </div></div>
+ <div class="panel jobdetail" id="jobDetail"><div class="emptystate">Select a task to review steps, results, and permissions.</div></div>
+ <div class="panel" id="trajectoryPanel" hidden><div class="boxrow"><h3>Evaluation trace</h3><button type="button" class="btn sm" id="closeTrajectory">Close trace</button></div><pre id="trajectoryOutput" style="max-height:24rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"></pre></div>
+ <div class="panel" id="deliveryPanel" hidden><h3>Task event delivery</h3><div id="deliverySummary" role="status"></div><ol id="deliveryEvents"></ol><button type="button" class="btn sm" id="confirmDelivery" hidden>Mark displayed events reviewed</button></div>
+ <details class="panel jobdetail" id="actorPanel"><summary><strong>Persistent monitors</strong></summary>
+  <p>Enable a local monitor to watch the execution queue or flag procedures that need review. Enabled monitors run while the gateway is online.</p>
+  <label class="joblabel" for="actorSelect">Monitor</label>
+  <select class="select" id="actorSelect"><option value="job-monitor">Job queue monitor</option><option value="procedure-monitor">Procedure review monitor</option></select>
+  <div class="toolbar"><button class="btn" id="actorRefresh">Refresh</button><button class="btn" id="actorResume" disabled>Enable or resume</button><button class="btn" id="actorPause" disabled>Pause</button><button class="btn" id="actorObserve" disabled>Observe now</button></div>
+  <p class="message" id="actorStatus" role="status">Open to inspect the local monitor.</p>
+  <div id="actorObservation" hidden></div>
+ </details>
+ <details class="panel jobdetail" id="procedurePanel"><summary><strong>Versioned procedures</strong></summary>
+  <p>Save a completed read-only job as a reference. JARVIS can learn input bindings from additional runs and compare revisions against the frozen calls.</p>
+  <div class="toolbar"><label>Project <input id="procedureProject" value="General" maxlength="80" class="jsoninput"></label><label>Failed baseline job ID (optional) <input id="procedureFailure" class="jsoninput" maxlength="36"></label></div>
+  <label class="joblabel" for="procedureInput">Input parameters (JSON)</label><textarea id="procedureInput" class="jsoninput" spellcheck="false">{}</textarea>
+  <div class="toolbar"><button class="btn" id="freezeProcedure">Create from selected job</button><button class="btn" id="loadProcedures">Refresh procedures</button></div>
+  <label class="joblabel" for="procedureList">Saved procedure</label><select id="procedureList" class="select"><option value="">Select a procedure</option></select>
+  <div id="procedureReview" hidden><p class="subtitle" id="procedureSummary"></p>
+   <label class="joblabel" for="procedureVersion">Revision</label><select id="procedureVersion" class="select"></select>
+   <label class="joblabel" for="procedureSpec">Workflow specification</label><textarea id="procedureSpec" class="jsoninput planinput" spellcheck="false"></textarea>
+   <details><summary>Branch on a reviewed input</summary><p class="subtitle">Add a decision to the specification and reference step IDs from your graph. Each branch needs a distinct passing held-out example. Unmatched inputs stop before execution.</p><pre>{"decision":{"input":"mode","branches":[{"equals":"read","steps":["lookup"]},{"equals":"summary","steps":["lookup","summarize"]}]}}</pre></details>
+   <label class="joblabel" for="procedureCaseRole">Role of the next reference job</label><select class="select" id="procedureCaseRole"><option value="holdout">Held-out regression case</option><option value="example">Synthesis example</option></select>
+   <div class="toolbar"><button class="btn" id="addProcedureCase">Add selected successful job as a case</button><button class="btn" id="inferProcedure">Infer correction</button><button class="btn" id="editProcedure">Save edited candidate</button></div>
+   <div class="toolbar"><button class="btn" id="evaluateProcedure">Evaluate revision</button><button class="btn" id="promoteProcedure">Promote revision</button><button class="btn" id="restoreProcedure">Roll back to revision</button><button class="btn primary" id="runProcedure">Run active version</button></div>
+   <details><summary>Recurring read-only automation</summary>
+    <label for="scheduleMinutes">Interval in minutes</label><input id="scheduleMinutes" type="number" min="1" max="10080" value="60">
+    <label for="scheduleBudget">Maximum occurrences</label><input id="scheduleBudget" type="number" min="1" max="60" value="3">
+    <div class="toolbar"><button class="btn" id="enableSchedule">Activate recurring procedure</button><button class="btn" id="refreshSchedules">Refresh schedules</button></div>
+    <div id="scheduleRows" aria-live="polite"></div></details>
+   <button class="btn sm" id="invalidateProcedure">Record project policy change</button>
+  </div><p role="status" class="message" id="procedureNotice"></p><pre class="code" id="procedureResult" hidden></pre>
+ </details>
+</section>
+<section data-view="activity" class="hidden"><div class="eyebrow">04 / AUDIT</div><h1>Execution <em>history.</em></h1><div class="boxrow"><p class="subtitle">Successful inspections, approvals, and tool calls are recorded without sensitive argument payloads.</p><button class="btn" id="refreshEvents">Refresh events</button></div><div class="panel"><button type="button" class="btn sm" id="recentCalls">Inspect recent tool calls</button><button type="button" id="olderCalls" class="btn sm" hidden>Older calls</button><pre id="callHistory" hidden style="max-height:24rem;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere"></pre></div><div class="panel" id="events"><div class="emptystate">No runtime activity yet.</div></div></section>
+<section data-view="neural" class="hidden"><div class="eyebrow">05 / INTELLIGENCE</div><h1>Neural <em>core.</em></h1><p class="subtitle">Pass 35's approved geometry, lip mapping, and animation are preserved. MCP events can be forwarded into its activity layer.</p><div class="notice">The neural visualizer displays <strong>event-derived activity</strong>, not measured neural-network weights. It remains usable in simulation mode.</div><iframe id="neuralFrame" class="neural" title="JARVIS neural core visualization" src="/neural-bust/" loading="lazy"></iframe></section>
+<section data-view="setup" class="hidden"><div class="eyebrow">06 / CONFIGURATION</div><h1>Setup <em>center.</em></h1><div class="panel"><h2>Gateway access token</h2><p>When <code>JARVIS_MCP_UI_TOKEN</code> is set on the Node server, enter the same token here. It stays in browser memory only and is not saved to local storage.</p><div class="toolbar"><input id="gatewayAuthToken" class="jsoninput" type="password" aria-label="Gateway access token" autocomplete="off" placeholder="Local gateway access token" style="flex:1;min-width:180px"><button id="gatewayConnect" class="btn primary">Connect</button></div><div id="authStatus" class="subtitle" role="status">No token required unless configured in Node.</div></div><div class="panel"><h2>Private MCP gateway</h2><p>Store endpoint URLs in <code>servers.local.json</code> on the server. Any bearer tokens belong in server environment variables named <code>JARVIS_MCP_…</code>, never in browser JavaScript or HTML.</p><div class="code" id="sampleConfig">{"connections":[{"id":"example_remote","name":"My MCP Service","url":"https://mcp.example.com/mcp","tokenEnv":"JARVIS_MCP_EXAMPLE_TOKEN","allowReadOnlyTools":["get_info"]}]}</div><div class="toolbar"><button class="btn" id="copyConfig">Copy sample configuration</button><button class="btn" id="copyCommand">Copy start command</button></div></div><div class="panel"><h2>Execution policy</h2><p id="policyText">Mutations: blocked by default. Read-only calls require an explicitly advertised <code>readOnlyHint: true</code>. Unknown tools are treated as potentially mutating.</p><p>Unapproved execution additionally requires an exact tool-name allowlist in the server configuration (<code>allowReadOnlyTools</code>). MCP read-only hints are not authorization. High-risk tools require <code>JARVIS_MCP_ALLOW_MUTATIONS=true</code>, a server-side <code>JARVIS_MCP_APPROVAL_SECRET</code> of at least 16 characters, and a one-use human approval.</p><p>To open the existing JARVIS application inside this local gateway, set <code>JARVIS_APP_ROOT</code> to the folder containing its <code>index.html</code>. The workbench will show a JARVIS APP link once mounted.</p></div><div class="panel"><h2>Reference documentation</h2><p><a class="inline-link" target="_blank" rel="noopener noreferrer" href="https://registry.modelcontextprotocol.io">Official MCP Registry</a> · <a class="inline-link" target="_blank" rel="noopener noreferrer" href="https://github.com/modelcontextprotocol/servers">Reference server source</a> · <a class="inline-link" target="_blank" rel="noopener noreferrer" href="https://ts.sdk.modelcontextprotocol.io/v2/clients/connect.html">TypeScript SDK v2 client documentation</a></p></div></section>
+<footer>JARVIS OS / PASS 38 • PROVIDER-INDEPENDENT TOOL RUNTIME • NO AUTOMATIC SPENDING</footer></main></div>
+<nav class="mobile-nav" aria-label="Mobile navigation"><button data-page="catalog" aria-current="page">▦<div>Catalog</div></button><button data-page="connections">⌁<div>Connect</div></button><button data-page="jobs">⟁<div>Tasks</div></button><button data-page="activity">◷<div>Activity</div></button><button data-page="neural">✳<div>Neural</div></button><button data-page="setup">⚙<div>Setup</div></button></nav>
+<dialog id="modal"><h2 id="dialogTitle">Tool</h2><p id="dialogDescription"></p><label for="arguments" class="eyebrow">INPUT ARGUMENTS / JSON</label><textarea id="arguments" class="jsoninput" spellcheck="false">{}</textarea><div id="approvalArea" hidden style="margin:12px 0"><label for="approvalCode" class="eyebrow">ADMINISTRATOR APPROVAL PASSPHRASE</label><button type="button" class="btn sm" id="checkEffect">Check previous outcome</button><button class="btn sm" type="button" id="reconcileEffect">Query provider receipt</button><input id="approvalCode" class="jsoninput" type="password" autocomplete="off" placeholder="Not stored in browser" aria-label="Administrator approval passphrase"></div><div id="dialogResult" class="message" role="status"></div><div class="actions"><button class="btn" id="closeModal">Cancel</button><button class="btn primary" id="executeTool">Run tool</button></div></dialog>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);const btns=[...document.querySelectorAll('[data-page]')];
+const cats=['Core Reference & System Tools','Developer & DevOps Platforms','Browser Automation & Scraping','Databases & Data Science','Search & Reference Documentation','Workspace, Productivity & Marketing','Design & Media Production'];
+const entries=[['Filesystem','Read/write permitted local folders','filesystem'],['Sequential Thinking','Reasoning and step-plan reference server','sequentialthinking'],['Memory','Local knowledge-graph storage','memory'],['Fetch','Retrieve webpage text','fetch'],['Everything','Reference testing server','everything'],['Time','Timezone conversion','time'],['Git','Inspect local Git repositories','git']].map(([name,description,dir])=>({id:'reference-'+dir,name,description,category:cats[0],url:'https://github.com/modelcontextprotocol/servers/tree/main/src/'+dir,status:'catalog'}));
+const state={catalog:entries,remote:[],connections:[],inspected:new Map(),registryCursor:null,registryQuery:'',online:false,mutations:false,events:[],step:0,selected:null,jobsEnabled:false,apiToken:""};
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+function eventStatus(msg){$('catalogMeta').textContent=msg;}
+async function api(path,opts={}){path=path.replace(/^\/api(?=\/|$)/,'/agent-api');const r=await fetch(path,{cache:'no-store',...opts,headers:{'Content-Type':'application/json',...(state.apiToken?{Authorization:'Bearer '+state.apiToken}:{}),...(opts.headers||{})}});let body;try{body=await r.json();}catch{throw Error('Invalid gateway response');}if(!r.ok)throw Error(body.error||'Gateway error');return body;}
+function nav(page){btns.forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('hidden',x.dataset.view!==page));if(page==='activity')refreshEvents();if(page==='jobs')refreshJobs();if(page==='connections')renderConnections();if(page==='neural'){const f=$('neuralFrame');if(f.dataset.ready!=='yes'){f.src='/neural-bust/';f.dataset.ready='yes';}}}
+btns.forEach(b=>b.onclick=()=>nav(b.dataset.page));for(const c of [...cats,'Registry / Unclassified']){const o=el('option','',c);o.value=c;$('category').appendChild(o);}
+function renderCatalog(){const needle=$('query').value.toLowerCase().trim(),cat=$('category').value;const list=[...state.catalog,...state.remote].filter(x=>(cat==='all'||x.category===cat)&&[x.name,x.description,x.id].some(s=>(s||'').toLowerCase().includes(needle)));
+ const root=$('serverGrid');root.replaceChildren();for(const item of list){const card=el('article','server-card');const top=el('div','card-top');const ico=el('div','server-icon','✳');const tag=el('span','pill '+(item.status==='catalog'?'gray':''),item.status==='catalog'?'CATALOG ONLY':'DISCOVERED');top.append(ico,tag);const h=el('h3','',item.name);const p=el('p','',item.description||'No description available');const actions=el('div','card-actions');const source=el('a','','Source / Details ↗');source.href=item.url||item.repository||'https://registry.modelcontextprotocol.io';source.target='_blank';source.rel='noopener noreferrer';actions.appendChild(source);const info=el('button','btn sm','Setup info');info.type='button';info.onclick=()=>{nav('setup');};actions.appendChild(info);card.append(top,h,p,actions);root.appendChild(card);}
+ $('emptyCatalog').classList.toggle('hidden',list.length!==0);$('catalogCount').textContent=String(state.catalog.length).padStart(2,'0');eventStatus(`${state.catalog.length} confirmed reference entries · ${state.remote.length} official registry results`);}
+$('query').addEventListener('input',renderCatalog);$('category').onchange=renderCatalog;
+async function searchRegistry(append=false,featured=false){if(!state.online){eventStatus('Official registry requires the local gateway; offline catalog remains available');return;}
+ if(featured)$('query').value='';const q=$('query').value.trim();if(!featured&&q.length<2&&!append){eventStatus('Enter at least two characters for official registry search');return;}
+ const button=featured?$('browseRegistry'):$('registrySearch');button.disabled=true;button.textContent='Searching…';try{if(!append){state.registryQuery=featured?'':q;state.featured=featured;state.remote=[];state.registryCursor=null;}
+ const query=state.featured?`/api/registry?featured=1${state.registryCursor?'&cursor='+encodeURIComponent(state.registryCursor):''}`:`/api/registry?q=${encodeURIComponent(state.registryQuery)}${state.registryCursor?'&cursor='+encodeURIComponent(state.registryCursor):''}`;
+ const result=await api(query);const seen=new Set(state.remote.map(x=>x.id));for(const item of result.items){if(seen.has(item.id))continue;state.remote.push({...item,category:'Registry / Unclassified'});seen.add(item.id);}state.registryCursor=result.nextCursor;
+ $('loadMore').classList.toggle('hidden',!state.registryCursor);$('category').value='all';renderCatalog();eventStatus(`Retrieved ${result.items.length} genuine registry entries; ${state.remote.length} current search results`);
+ }catch(e){eventStatus('Registry lookup unavailable: '+e.message);}finally{button.disabled=false;button.textContent=featured?'Browse 50 entries':'Search official registry ↗';}}
+$('registrySearch').onclick=()=>searchRegistry(false,false);$('browseRegistry').onclick=()=>searchRegistry(false,true);$('loadMore').onclick=()=>searchRegistry(true,state.featured);
+function renderConnections(){const root=$('connectionRows');root.replaceChildren();if(!state.connections.length){root.appendChild(el('div','emptystate','No MCP endpoints are configured. Add server URLs in the local gateway configuration under Setup Center.'));return;}
+ for(const s of state.connections){const c=el('article','panel');const row=el('div','boxrow');const title=el('div');title.append(el('h2','',s.name),el('p','',s.url));const badge=el('span','pill '+(s.status==='live'?'':'gold'),s.status==='live'?'HANDSHAKE VERIFIED':'CONFIGURED · NOT VERIFIED');row.append(title,badge);const inspect=el('button','btn primary','Inspect tools');inspect.onclick=()=>inspectServer(s.id,inspect);c.append(row,inspect,extensionButton('Inspect extensions',()=>showExtensions(s.id)));root.appendChild(c);}}
+let extensionPanel=null;
+function extensionButton(title,fn){
+ const b=el('button','btn sm',title);b.type='button';
+ b.onclick=async()=>{b.disabled=true;try{await fn();}catch(error){if(extensionPanel)extensionPanel.notice.textContent=error.message;}finally{b.disabled=false;}};
+ return b;
+}
+async function showExtensions(id){
+ const area=$('extensionInspector');
+ const notice=el('p','notice','Contacting the configured server…'),menu=el('div','toolbar'),output=el('div');
+ const panel={id,notice,menu,output};extensionPanel=panel;
+ area.replaceChildren(el('h2','','Server extensions'),notice,menu,output);
+ const request=(route,data={})=>postJob('/api/extensions/'+route,{id,...data});
+ const report=await request('discover');if(extensionPanel!==panel)return;
+ notice.textContent=report.server+' · '+report.origin+' · MCP '+report.revision+' · capability revision '+report.version;
+ function content(title){const block=el('div','panel');block.append(el('h3','',title));output.replaceChildren(block);return block;}
+ async function preview(uri,skillUri,manifest){
+  const x=await request('read',skillUri?{kind:'skill',uri:skillUri,fileUri:uri,manifest}:{kind:'resource',uri});
+  const block=content('Read-only preview');block.append(el('p','subtitle',x.id+' · '+x.origin+' · '+x.file.uri),el('small','',x.file.digest),el('pre','code',x.file.text));
+ }
+ async function skill(uri){
+  const x=await request('read',{kind:'skill',uri}),s=x.skill;
+  const block=content(s.name);block.append(el('p','',s.description),el('small','',x.id+' · '+x.origin+' · '+s.uri));
+  if(!s.files){block.append(el('p','notice','This dynamic skill has no fixed file hashes to verify.'));return;}
+  for(const f of s.files)block.append(extensionButton('Review '+f.uri,()=>preview(f.uri,s.uri,s.fingerprint)));
+ }
+ async function list(kind,cursor){
+  const data=await request('list',{kind,cursor});
+  const block=content(kind==='tools'?'Read-only operations':kind==='skills'?'Available skills':'Available resources');
+  if(!data.items.length)block.append(el('p','','No entries on this page.'));
+  for(const item of data.items){
+   if(kind==='skills')block.append(extensionButton(item.name,()=>skill(item.uri)));
+   if(kind==='resources')block.append(extensionButton(item.name,()=>preview(item.uri)));
+   if(kind==='tools'&&item.readOnly)block.append(extensionButton(item.name,()=>compose(item.name)));
+  }
+  if(kind==='tools'&&data.items.length&&!data.items.some(x=>x.readOnly))block.append(el('p','','No tools here match the gateway’s read-only allowlist.'));
+  if(data.nextCursor)block.append(extensionButton('Next page',()=>list(kind,data.nextCursor)));
+ }
+ function compose(name){
+  const block=content(name);
+  const args=el('textarea','jsoninput');args.value='{}';args.setAttribute('aria-label','Tool arguments as JSON');
+  block.append(args,extensionButton('Run on '+report.server,async()=>{
+   const data=await request('start',{name,args:JSON.parse(args.value)});drawTask(data);
+  }));
+ }
+ function drawTask(op){
+  const block=content(op.tool+' · '+op.status);
+  block.append(el('p','subtitle',report.origin+' · '+op.id+' · '+op.handle));
+  if(op.message)block.append(el('p','',op.message));
+  if(op.result)block.append(el('pre','code',JSON.stringify(op.result,null,2)));
+  const send=async(action,extra)=>drawTask(await request('step',{handle:op.handle,revision:op.revision,action,...extra}));
+  if(op.questions.length){
+   const fields=[];
+   for(const q of op.questions){
+    block.append(el('p','',q.message));
+    if(!q.supported){block.append(el('p','notice','This form asks for an unsupported field. Decline or cancel it.'));continue;}
+    for(const f of q.fields){
+     const label=el('label','',f.title+(f.required?' (required)':''));
+     const select=el('select','select'),placeholder=el('option','','Choose…');placeholder.value='';select.append(placeholder);
+     for(const val of f.type==='boolean'?[true,false]:f.choices){const option=el('option','',String(val));option.value=String(val);select.append(option);}
+     label.append(select);block.append(label);fields.push({q,f,select});
+    }
+   }
+   const respond=action=>{
+    const responses=Object.fromEntries(op.questions.map(q=>[q.key,action==='accept'?{action,content:Object.create(null)}:{action}]));
+    if(action==='accept')for(const {q,f,select} of fields){
+      if(!select.value){if(f.required)throw Error('Choose every required response.');continue;}
+      responses[q.key].content[f.name]=f.type==='boolean'?select.value==='true':select.value;
+    }
+    return send('respond',{responses});
+   };
+   if(op.questions.every(q=>q.supported))block.append(extensionButton('Send selected answers',()=>respond('accept')));
+   block.append(extensionButton('Decline questions',()=>respond('decline')),extensionButton('Cancel questions',()=>respond('cancel')));
+  }
+  if(op.task&&!['completed','failed','cancelled'].includes(op.status)){
+   block.append(extensionButton('Check task',()=>send('poll')),extensionButton('Request cancellation',()=>send('cancel')));
+   if(!op.questions.length){
+    setTimeout(async()=>{
+     if(document.hidden||extensionPanel!==panel||!block.isConnected||block.closest('[data-view]')?.classList.contains('hidden'))return;
+     try{await send('poll');}catch(e){notice.textContent=e.message;}
+    },Math.min(2147483647,Math.max(1500,Number(op.pollAfter||0)-Date.now()+100)));
+   }
+  }
+ }
+ if(report.features.skills){
+  menu.append(extensionButton('List skills',()=>list('skills')));
+  const input=el('input','jsoninput');input.placeholder='Known skill URI';input.setAttribute('aria-label','Known skill URI');
+  menu.append(input,extensionButton('Look up skill',()=>skill(input.value)));
+ }
+ if(report.features.resources)menu.append(extensionButton('List resources',()=>list('resources')));
+ if(report.features.tools)menu.append(extensionButton('Run read-only tool',()=>list('tools')));
+ menu.append(extensionButton('Recent operations',async()=>{
+  const data=await request('pending'),b=content('Recent operations');
+  if(!data.items.length)b.append(el('p','','No operations for this connection.'));
+  for(const o of data.items)b.append(extensionButton(o.tool+' · '+o.status,()=>drawTask(o)));
+ }));
+ if(report.history?.length>1)menu.append(extensionButton('Capability history',()=>{
+  const b=content('Observed capability changes');
+  for(const r of report.history)b.append(el('p','','Revision '+r.version+' · '+r.checkedAt+' · '+Object.keys(r.features).filter(k=>r.features[k]).join(', ')));
+ }));
+}
+
+async function inspectServer(id,button){button.disabled=true;button.textContent='Connecting…';try{const data=await api('/api/mcp/inspect',{method:'POST',body:JSON.stringify({id})});state.inspected.set(id,data.tools);state.connections=state.connections.map(c=>c.id===id?{...c,status:'live'}:c);$('liveCount').textContent=String(state.connections.filter(x=>x.status==='live').length).padStart(2,'0');renderConnections();renderTools(id,data.tools);refreshEvents();}catch(e){button.textContent='Failed · Try again';$('toolRows').className='notice';$('toolRows').textContent='Connection failed: '+e.message;}finally{button.disabled=false;}}
+function renderTools(id,tools){const root=$('toolRows');root.className='';root.replaceChildren();if(!tools.length){root.append(el('div','emptystate','Server connected but advertised no callable tools'));return;}root.append(el('p','subtitle',`${tools.length} tools discovered on ${id}`));for(const tool of tools){const row=el('article','toolrow');const bar=el('div','boxrow');bar.append(el('strong','',tool.name),el('span','pill '+(tool.policy==='read'?'':'gold'),tool.policy==='read'?'ALLOWLISTED READ':'ADMIN APPROVAL'));row.append(bar,el('p','',tool.description||'No description'));const run=el('button','btn sm',tool.policy==='read'?'Run tool':'Review permission');run.onclick=()=>showTool(id,tool);row.append(run);root.append(row);}}
+async function operationSlot(id,name,args){
+ const ordered=value=>Array.isArray(value)?value.map(ordered):value!==null&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(k=>[k,ordered(value[k])])):value;
+ const bytes=new TextEncoder().encode(JSON.stringify([id,name,ordered(args)]));
+ const hash=await crypto.subtle.digest('SHA-256',bytes);
+ return 'jarvis.effect.'+Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function checkEffect(reconcile){
+ try{
+  const {id,tool}=state.selected,args=JSON.parse($('arguments').value);
+  const slot=await operationSlot(id,tool.name,args),requestId=localStorage.getItem(slot);
+  if(!requestId){$('dialogResult').textContent='No pending operation for these arguments in this browser.';return;}
+  const endpoint=reconcile?'/api/mcp/reconcile':'/api/mcp/effect';
+  const {effect,history}=await api(endpoint,{method:'POST',body:JSON.stringify(reconcile?{id,toolName:tool.name,args,requestId}:{requestId})});
+  $('dialogResult').textContent=JSON.stringify({effect,history},null,2);
+  if(effect.state==='confirmed')localStorage.removeItem(slot);
+ }catch(e){$('dialogResult').textContent=e.message;}
+};
+$('checkEffect').onclick=()=>checkEffect(false);
+$('reconcileEffect').onclick=()=>checkEffect(true);
+function showTool(id,tool){state.selected={id,tool};$('approvalArea').hidden=tool.policy==='read';$('approvalCode').value='';$('dialogTitle').textContent=tool.name;$('dialogDescription').textContent=tool.description||'Review parameters and tool permissions before execution.';$('arguments').value='{}';$('dialogResult').textContent=tool.policy==='read'?'Administrator allowlisted this read-only tool.':'This tool is not allowlisted as read-only. Administrator approval and server policy are required.';$('executeTool').textContent=tool.policy==='read'?'Run tool':'Review & approve';$('modal').showModal();}
+$('closeModal').onclick=()=>$('modal').close();$('executeTool').onclick=async()=>{const chosen=state.selected;if(!chosen)return;const {id,tool}=chosen;let args;try{args=JSON.parse($('arguments').value);if(!args||Array.isArray(args)||typeof args!=='object')throw Error('Arguments must be a JSON object');}catch(e){$('dialogResult').textContent=e.message;return;}
+ const button=$('executeTool');button.disabled=true;try{let approvalId,requestId,slot;
+ if(tool.policy!=='read'){
+  if(!state.mutations)throw Error('Mutations are disabled in server policy.');
+  if(!confirm(`Authorize ${id} → ${tool.name} with exactly these arguments? This action could modify data.`))return;
+  const code=$('approvalCode').value;$('approvalCode').value='';
+  if(!code)throw Error('Enter the administrator approval passphrase (stored only on the server).');
+  slot=await operationSlot(id,tool.name,args);requestId=localStorage.getItem(slot)||crypto.randomUUID();localStorage.setItem(slot,requestId);
+  const result=await api('/api/mcp/approval',{method:'POST',headers:{'X-Jarvis-Approval':code},body:JSON.stringify({id,toolName:tool.name,args,requestId})});approvalId=result.approvalId;
+ }
+ const result=await api('/api/mcp/call',{method:'POST',body:JSON.stringify({id,toolName:tool.name,args,approvalId,requestId})});
+ if(slot&&result.effect?.state==='confirmed')localStorage.removeItem(slot);
+ $('dialogResult').textContent=JSON.stringify(result.result,null,2).slice(0,4500);refreshEvents();
+ }catch(e){$('dialogResult').textContent='Execution blocked or failed: '+e.message;}finally{button.disabled=false;}};
+async function inspectCalls(before){
+ const output=$('callHistory');output.hidden=false;output.textContent='Loading calls…';
+ $('olderCalls').hidden=true;
+ try{
+  const data=await api('/api/mcp/trajectories'+(before?'?before='+before:''));
+  output.textContent=data.calls.length?JSON.stringify(data.calls,null,2):'No recorded calls.';
+  $('olderCalls').hidden=!data.before;$('olderCalls').onclick=()=>inspectCalls(data.before);
+ }catch(error){output.textContent=error.message;}
+}
+$('recentCalls').onclick=()=>inspectCalls(null);
+async function refreshEvents(){if(!state.online)return;try{const data=await api('/api/events');const old=state.events[0]?.time+'|'+state.events[0]?.type+'|'+state.events[0]?.toolName;state.events=data.events;const root=$('events');root.replaceChildren();if(!state.events.length){root.append(el('div','emptystate','No runtime events recorded yet.'));return;}for(const x of state.events){const row=el('div','event');row.append(el('span','',`${x.type.toUpperCase()} · ${x.serverId||'gateway'}${x.toolName?' / '+x.toolName:''}`),el('time','',new Date(x.time).toLocaleTimeString()));root.append(row);}const latest=state.events[0];const signature=latest.time+'|'+latest.type+'|'+latest.toolName;
+ if(signature!==old&&['inspected','executed','tool-error','step_completed','approval_required','completed'].includes(latest.type))sendNeural(latest);
+ }catch{}}
+function sendNeural(event){const f=$('neuralFrame');if(!f?.contentWindow||f.dataset.ready!=='yes')return;state.step++;const activations=event.type==='inspected'?{mind:2.8,language:.35,body:1.0}:{mind:1.1,language:1.8,body:4.2};f.contentWindow.postMessage({type:'jarvis:neural-telemetry',payload:{mode:'live',telemetry_kind:'event_proxy',step:state.step,activations,last_event:event.type+' '+(event.toolName||event.serverId),source:'MCP WORKBENCH'}},location.origin);}
+// Pass 38 durable workflow UI. All generated task text is inserted with textContent.
+let selectedJob=null, taskRefreshTimer=null;
+let deliveryClient=null, deliveryView=null, pendingSubmission=null;
+function browserClient(){
+ if(deliveryClient)return deliveryClient;
+ try{deliveryClient=localStorage.getItem('jarvis-gateway-client');}catch{}
+ if(!/^[a-f0-9-]{36}$/i.test(deliveryClient||'')){
+  deliveryClient=crypto.randomUUID();
+  try{localStorage.setItem('jarvis-gateway-client',deliveryClient);}catch{}
+ }
+ return deliveryClient;
+}
+async function showDelivery(id){
+ const client=browserClient();
+ const data=await api('/api/jobs/'+id+'/events?client='+client);
+ if(id!==selectedJob)return;
+ deliveryView={job:id,client,through:data.next};
+ $('deliveryPanel').hidden=false;
+ $('deliverySummary').textContent=(data.reconcile?'Earlier events expired. Current state: '+data.execution+'. ':'')+
+   (data.events.length?'Showing '+data.events.length+' events after your last acknowledgment.':'All recorded events reviewed on this client.');
+ $('deliveryEvents').replaceChildren(...data.events.map(row=>el('li','',row.seq+' · '+row.type+(row.stepId?' · '+row.stepId:''))));
+ $('confirmDelivery').hidden=!data.events.length;
+}
+$('confirmDelivery').onclick=async()=>{
+ const view=deliveryView;if(!view||selectedJob!==view.job)return;
+ try{await postJob('/api/jobs/'+view.job+'/ack',{client:view.client,through:view.through});if(selectedJob===view.job)await showDelivery(view.job);}
+ catch(e){taskStatus(e.message);}
+};
+let plannerEnabled=false;
+function configurePlanner(enabled){
+ plannerEnabled=enabled;
+ const server=$('plannerServer');server.replaceChildren();
+ for(const item of state.connections){const option=document.createElement('option');option.value=item.id;option.textContent=item.name||item.id;server.append(option);}
+ $('proposeWorkflow').disabled=!enabled||!server.value;
+ $('plannerNotice').textContent=enabled?'The local model receives your request and the selected server’s supported read tools.':'Enable the local workflow planner on the JARVIS host.';
+}
+$('proposeWorkflow').onclick=async()=>{
+ const goal=$('plannerGoal').value,serverId=$('plannerServer').value,prior=$('planJson').value,token=state.apiToken;
+ const button=$('proposeWorkflow');button.disabled=true;
+ $('plannerNotice').textContent='Drafting with the local model…';
+ try{
+  const data=await postJob('/api/workflow-proposal',{goal,serverId});
+  if(goal!==$('plannerGoal').value||serverId!==$('plannerServer').value||prior!==$('planJson').value||token!==state.apiToken){$('plannerNotice').textContent='Inputs changed while drafting. Request a new proposal.';return;}
+  $('planJson').value=JSON.stringify(data.plan,null,2);$('plannerNotice').textContent='Review the tools and arguments below.'+(data.skillContext?.skills.length?' Guidance: '+data.skillContext.skills.join(', ')+'.':'')+(Number.isInteger(data.skillContext?.reportedCachedPromptTokens)?' Model reported '+data.skillContext.reportedCachedPromptTokens+' cached prompt tokens.':'');
+ }catch(error){$('plannerNotice').textContent=error.message;}
+ finally{button.disabled=!plannerEnabled||!$('plannerServer').value;}
+};
+function taskStatus(text){$('taskNotice').textContent=text;}
+function postJob(path,data,headers={}){return api(path,{method:'POST',headers,body:JSON.stringify(data||{})});}
+async function submitTask(run){
+ let spec;try{spec=JSON.parse($('planJson').value);if(!spec||!Array.isArray(spec.steps))throw Error('Include steps as a JSON array');}
+ catch(e){taskStatus('Invalid plan: '+e.message);return;}
+ const btn=run?$('submitJob'):$('saveJob');btn.disabled=true;
+ try{const signature=JSON.stringify([spec,run]);if(pendingSubmission?.signature!==signature)pendingSubmission={signature,id:crypto.randomUUID()};
+ const data=await postJob('/api/jobs',{...spec,requestId:pendingSubmission.id});selectedJob=data.job.id;if(run&&data.job.status==='draft')await postJob('/api/jobs/'+selectedJob+'/start',{});pendingSubmission=null;taskStatus(run?'Workflow queued for execution':'Workflow draft saved');await refreshJobs();}
+ catch(e){taskStatus('Workflow rejected: '+e.message);}finally{btn.disabled=false;}
+}
+$('submitJob').onclick=()=>submitTask(true);$('saveJob').onclick=()=>submitTask(false);$('refreshJobs').onclick=()=>refreshJobs();
+async function refreshJobs(){
+ if(!state.online||!state.jobsEnabled){$('jobRows').replaceChildren(el('div','emptystate','Task execution requires the local Node gateway with a durable task store.'));return;}
+ try{const results=await api('/api/jobs');const root=$('jobRows');root.replaceChildren();
+   if(!results.items.length)root.append(el('div','emptystate','No workflows yet. Use the composer to create one.'));
+   for(const j of results.items){const b=el('button','jobrow');b.type='button';b.setAttribute('aria-pressed',String(selectedJob===j.id));
+     const first=el('div','boxrow');first.append(el('strong','',j.title),el('span','taskbadge',j.status));first.lastChild.dataset.status=j.status;
+     const progress=el('div','task-progress');const fill=el('div');fill.style.width=`${100*j.progress/Math.max(1,j.total)}%`;progress.append(fill);
+     b.append(first,progress,el('small','',`${j.progress} / ${j.total} steps · ${new Date(j.updatedAt).toLocaleTimeString()}`));b.onclick=()=>{selectedJob=j.id;refreshJobs();};root.append(b);
+   }
+   if(selectedJob){const data=await api('/api/jobs/'+encodeURIComponent(selectedJob));renderJob(data.job);}
+ }catch(e){taskStatus('Could not refresh tasks: '+e.message);}
+}
+function clearTrajectory(){
+ $('trajectoryPanel').hidden=true;$('trajectoryOutput').textContent='';delete $('trajectoryPanel').dataset.job;
+}
+$('closeTrajectory').onclick=clearTrajectory;
+function renderJob(job){const detail=$('jobDetail');detail.replaceChildren();
+ if($('trajectoryPanel').dataset.job!==job.id)clearTrajectory();
+ if(deliveryView?.job!==job.id){$('deliveryPanel').hidden=true;deliveryView=null;}
+ const top=el('div','boxrow');top.append(el('h2','',job.title),el('span','taskbadge',job.status));top.lastChild.dataset.status=job.status;detail.append(top);
+ const meta=el('p','subtitle',`Task ${job.id.slice(0,8)} · ${job.cursor} / ${job.steps.length} completed`);detail.append(meta);
+ if(job.error)detail.append(el('div','notice',job.error));
+ const actions=el('div','job-actions');
+ const action=(title,handler)=>{const b=el('button','btn sm',title);b.onclick=handler;actions.append(b);};
+ action('View evaluation trace',async()=>{
+  try{
+   const trace=await api('/api/jobs/'+job.id+'/trajectory');
+   if(job.id!==selectedJob)return;
+   $('trajectoryPanel').hidden=false;$('trajectoryPanel').dataset.job=job.id;
+   $('trajectoryOutput').textContent=JSON.stringify(trace,null,2);
+   $('trajectoryPanel').scrollIntoView({block:'nearest'});
+  }catch(error){taskStatus(error.message);}
+ });
+ if(['failed','interrupted','cancelled'].includes(job.status)&&job.steps[job.cursor]?.effect)
+  action('Query provider receipt',()=>taskAction(job.id,'reconcile'));
+ action('Read task events',()=>showDelivery(job.id).catch(e=>taskStatus(e.message)));
+ if(job.status==='draft')action('Start workflow',()=>taskAction(job.id,'start'));
+ if(['queued','running','awaiting_approval','blocked','failed','interrupted'].includes(job.status))action('Cancel',()=>taskAction(job.id,'cancel',true));
+ if(['failed','interrupted'].includes(job.status))action('Review & resume',()=>taskResume(job.id));
+ detail.append(actions);
+ if(job.status==='awaiting_approval'){
+  const approval=el('div','approvalbox');approval.append(el('strong','','Approval required for '+(job.steps[job.cursor]?.toolName||'tool')));
+  approval.append(el('p','subtitle','Review the server, tool, and arguments below. A separate administrator passphrase is required; it is not saved in the browser.'));
+  const input=el('input');input.type='password';input.autocomplete='off';input.placeholder='Administrator approval passphrase';input.setAttribute('aria-label','Task administrator approval passphrase');
+  const btn=el('button','btn primary','Approve this step');btn.disabled=!state.mutations;
+  btn.onclick=async()=>{if(!input.value)return taskStatus('Enter the approval passphrase');if(!confirm('Authorize this exact tool step? The MCP server may change data.'))return;
+   btn.disabled=true;try{await postJob('/api/jobs/'+job.id+'/approve',{}, {'X-Jarvis-Approval':input.value});input.value='';taskStatus('One-use approval issued. Execution resumed.');await refreshJobs();}
+   catch(e){input.value='';taskStatus('Approval rejected: '+e.message);}finally{btn.disabled=false;}};
+  approval.append(input,btn);if(!state.mutations)approval.append(el('p','subtitle','Mutation execution is disabled by gateway policy.'));
+  detail.append(approval);
+ }
+ const rows=el('div','jobsteps');job.steps.forEach((s,i)=>{
+  const wrapper=el('article','jobstep');const r=el('div','boxrow');r.append(el('strong','',`${i+1}. ${s.toolName}`),el('span','taskbadge',s.status));r.lastChild.dataset.status=s.status;
+  wrapper.append(r,el('p','subtitle',`${s.serverId} · ${s.id}`));const code=el('pre');code.textContent=JSON.stringify(s.intent?{arguments:s.args,verifyTarget:s.intent}:s.args,null,2);wrapper.append(code);
+  if(s.effect)wrapper.append(el('p','subtitle','Effect '+(s.effect.phase||s.effect.state)+' · '+s.effect.attempts+' dispatch attempts · '+s.effect.operation));
+  if(s.result){const result=el('pre');result.textContent=JSON.stringify(s.result,null,2);wrapper.append(result);}rows.append(wrapper);
+ });detail.append(rows);
+}
+async function taskAction(id,action,ask=false){if(ask&&!confirm('Cancel this task? A running tool invocation may still finish.'))return;
+ try{await postJob(`/api/jobs/${id}/${action}`,{});taskStatus('Task updated');await refreshJobs();}catch(e){taskStatus(e.message);}
+}
+async function taskResume(id){if(!confirm('Resume this job? A previous write requires a receipt or a supported operation key and fresh approval before another dispatch.'))return;
+ try{await postJob(`/api/jobs/${id}/resume`,{acknowledgeSideEffects:true});taskStatus('Resume accepted. Review the updated task state.');await refreshJobs();}catch(e){taskStatus(e.message);}
+}
+let actorGeneration=0;
+function displayActor(actor) {
+ const enabled=actor.mode==='active';
+ $('actorResume').disabled=!['paused','faulted'].includes(actor.mode);
+ $('actorPause').disabled=!enabled;
+ $('actorObserve').disabled=!enabled;
+ const last=actor.lastOk==null?'No recorded observation.':'Last successful observation '+new Date(actor.lastOk).toLocaleString()+'.';
+ $('actorStatus').textContent=actor.mode+' · '+actor.completed+' completed · '+last+(actor.fault?' '+actor.fault:'')+(actor.transfer?' Transfer '+actor.transfer.id+' · '+actor.transfer.state+'.':'');
+ const report=$('actorObservation');
+ report.hidden=actor.snapshot==null&&!actor.events.length;
+ report.replaceChildren();
+ const snapshot=actor.snapshot;
+ if(snapshot){
+  const isQueue=actor.id==='job-monitor',rows=isQueue?snapshot.needsAttention:snapshot.reviewRequired;
+  report.append(el('p','subtitle',isQueue
+    ?snapshot.totalJobs+' jobs · '+snapshot.running+' running or queued · '+rows.length+' need attention.'
+    :snapshot.totalProcedures+' procedures · '+rows.length+' need review.'));
+  for(const row of rows){
+   const button=el('button','btn sm',isQueue?'Review job '+row.id.slice(0,8)+' · '+row.status:'Review '+row.project+' procedure · policy '+row.policyVersion);
+   button.type='button';
+   button.onclick=async()=>{
+    try{
+     if(isQueue){selectedJob=row.id;await refreshJobs();$('jobDetail').scrollIntoView({block:'center'});}
+     else{$('procedurePanel').open=true;await listProcedures(row.id);$('procedurePanel').scrollIntoView({block:'start'});}
+    }catch(cause){$('actorStatus').textContent=cause.message;}
+   };
+   report.append(button);
+  }
+ }
+ if(actor.events.length){
+  const trace=el('details');trace.append(el('summary','','Recent observations'));
+  for(const event of actor.events)trace.append(el('p','subtitle','#'+event.id+' · '+event.source+' · '+event.status+' · '+event.attempts+' attempt(s)'));
+  report.append(trace);
+ }
+}
+async function loadActor(action) {
+ const generation=++actorGeneration,id=$('actorSelect').value,route='/api/actors/'+id;
+ for(const control of ['actorResume','actorPause','actorObserve'])$(control).disabled=true;
+ try {
+  const request=action==='observe'?{requestId:crypto.randomUUID()}:{};
+  const response=action?await postJob(route+'/'+action,request):await api(route);
+  if(actorGeneration===generation)displayActor(response.actor);
+ }catch(cause){
+  if(actorGeneration===generation){$('actorStatus').textContent=cause.message;$('actorObservation').hidden=true;}
+ }
+}
+$('actorPanel').ontoggle=()=>{if($('actorPanel').open)loadActor();};
+$('actorSelect').onchange=()=>loadActor();
+$('actorRefresh').onclick=()=>loadActor();
+$('actorResume').onclick=()=>loadActor('resume');
+$('actorPause').onclick=()=>loadActor('pause');
+$('actorObserve').onclick=()=>loadActor('observe');
+let procedureSelected=null;
+function procedureMessage(text){$('procedureNotice').textContent=text;}
+function showProcedureResult(data){const area=$('procedureResult');area.hidden=false;area.textContent=JSON.stringify(data,null,2);}
+function procedureInput(){try{return JSON.parse($('procedureInput').value);}catch{throw Error('Enter valid input parameters as JSON.');}}
+function loadRevision(){
+ const v=procedureSelected?.procedure.versions.find(item=>item.version===Number($('procedureVersion').value));
+ $('procedureSpec').value=v?JSON.stringify(v.spec,null,2):'';
+}
+async function loadProcedure(id,version){
+ $('procedureReview').hidden=!id;procedureSelected=null;$('scheduleRows').replaceChildren();if(!id)return;
+ const d=await api('/api/procedures/'+encodeURIComponent(id));procedureSelected=d;
+ const p=d.procedure;
+ const lastRun=d.runs[0];
+ $('procedureSummary').textContent=`${p.project} · ${p.cases.length} frozen case(s) · policy ${d.currentPolicy} · ${d.requiresReview?'review required':'active v'+p.activeVersion}. ${lastRun?'Last run: '+lastRun.status+'.':''}`;
+ const select=$('procedureVersion');select.replaceChildren();
+ for(const v of p.versions){const opt=el('option','',`v${v.version}${p.activeVersion===v.version?' · active':''}`);opt.value=String(v.version);select.appendChild(opt);}
+ select.value=String(version||p.versions.at(-1).version);loadRevision();
+}
+async function listProcedures(id=$('procedureList').value,version){
+ const data=await api('/api/procedures'),select=$('procedureList');
+ select.replaceChildren(new Option('Select a procedure',''));
+ for(const p of data.items)select.add(new Option(`${p.project} · ${p.title}`,p.id));
+ select.value=id||'';await loadProcedure(select.value,version);
+}
+async function procedureAction(button,fn){
+ button.disabled=true;
+ try{await fn();}catch(e){procedureMessage(e.message);}finally{button.disabled=false;}
+}
+function bindProcedureButton(id,fn){const button=$(id);button.onclick=()=>procedureAction(button,fn);}
+$('procedureList').onchange=()=>loadProcedure($('procedureList').value).catch(e=>procedureMessage(e.message));
+$('procedureVersion').onchange=loadRevision;
+bindProcedureButton('loadProcedures',async()=>{await listProcedures();procedureMessage('Procedures loaded.');});
+bindProcedureButton('freezeProcedure',async()=>{
+ if(!selectedJob)throw Error('Select a completed job in the execution queue.');
+ const d=await postJob('/api/procedures',{project:$('procedureProject').value.trim(),referenceJobId:selectedJob,input:procedureInput(),...($('procedureFailure').value.trim()?{baselineJobId:$('procedureFailure').value.trim()}:{})});
+ await listProcedures(d.procedure.id);procedureMessage('Reference saved. Evaluate and promote a revision to use it.');
+});
+function procedurePath(action){if(!procedureSelected)throw Error('Select a saved procedure.');return '/api/procedures/'+encodeURIComponent(procedureSelected.procedure.id)+'/'+action;}
+bindProcedureButton('addProcedureCase',async()=>{
+ if(!selectedJob)throw Error('Select another successful reference job and enter its input.');
+ const d=await postJob(procedurePath('cases'),{referenceJobId:selectedJob,input:procedureInput(),role:$('procedureCaseRole').value});await listProcedures(d.procedure.id);procedureMessage('Reference added. Review is required before the next run.');
+});
+for(const [button,manual] of [['inferProcedure',false],['editProcedure',true]])bindProcedureButton(button,async()=>{
+ const failure=$('procedureFailure').value.trim();const body=failure?{failureJobId:failure}:{};
+ if(manual)body.spec=JSON.parse($('procedureSpec').value);
+ const d=await postJob(procedurePath('propose'),body);await listProcedures(d.procedure.id);showProcedureResult(d.procedure.versions.at(-1).diagnosis);procedureMessage('Candidate saved for evaluation.');
+});
+bindProcedureButton('evaluateProcedure',async()=>{
+ const d=await postJob(procedurePath('evaluate'),{version:Number($('procedureVersion').value)});showProcedureResult(d);procedureMessage(`Candidate matches ${d.candidate.passed}/${d.candidate.total} reference traces. Baseline matches ${d.baseline.passed}/${d.baseline.total}. Held-out cases with distinct calls: ${d.distinctHoldouts}.`);
+});
+for(const [button,action] of [['promoteProcedure','promote'],['restoreProcedure','rollback']])bindProcedureButton(button,async()=>{
+ const version=Number($('procedureVersion').value);const d=await postJob(procedurePath(action),{version});await listProcedures(d.procedure.id,version);procedureMessage(d.procedure.versions.find(v=>v.version===version)?.validation.allowedCases?`Restored version ${version} for verified inputs only.`:`Version ${version} is active.`);
+});
+async function loadSchedules(){
+ const endpoint='/api/recurring-procedures',root=$('scheduleRows'),id=procedureSelected?.procedure.id;
+ const result=await api(endpoint);if(procedureSelected?.procedure.id!==id)return;
+ root.replaceChildren();
+ for(const row of result.items.filter(item=>item.procedure===id)){
+  const box=el('div','jobrow');box.append(el('strong','','v'+row.version+' · '+row.mode+' · '+row.cursor+'/'+row.budget+' · every '+row.minutes+' min'));
+  if(row.reason)box.append(el('p','',row.reason));
+  if(row.last_job){const link=el('button','btn','Inspect last job');link.onclick=async()=>{selectedJob=row.last_job;await refreshJobs();};box.append(link);}
+  const actions=row.mode==='active'?['pause','revoke']:['paused','review'].includes(row.mode)?['resume','revoke']:[];
+  for(const action of actions){const button=el('button','btn',action[0].toUpperCase()+action.slice(1));button.onclick=()=>procedureAction(button,async()=>{await postJob(endpoint+'/'+row.id+'/'+action,{epoch:row.epoch});await loadSchedules();});box.append(button);}
+  if(['finished','revoked'].includes(row.mode)){const renew=el('button','btn','Activate a new schedule with these settings');renew.onclick=()=>procedureAction(renew,async()=>{await postJob(endpoint,{after:row.id,procedure:row.procedure,revision:row.revision,version:row.version,policy:row.policy,input:row.input,minutes:row.minutes,budget:row.budget});await loadSchedules();});box.append(renew);}
+  root.append(box);
+ }
+ if(!root.childElementCount)root.append(el('p','','No recurring schedules for this procedure.'));
+}
+bindProcedureButton('enableSchedule',async()=>{
+ const d=procedureSelected;
+ if(!d?.procedure.activeVersion||d.requiresReview)throw Error('Promote a verified procedure before scheduling it.');
+ const p=d.procedure;
+ const result=await postJob('/api/recurring-procedures',{procedure:p.id,revision:p.revision,version:p.activeVersion,policy:d.currentPolicy,input:procedureInput(),minutes:Number($('scheduleMinutes').value),budget:Number($('scheduleBudget').value)});
+ procedureMessage('Recurring schedule · '+result.item.mode);await loadSchedules();
+});
+bindProcedureButton('refreshSchedules',loadSchedules);
+bindProcedureButton('runProcedure',async()=>{
+ const d=await postJob(procedurePath('run'),{input:procedureInput()});selectedJob=d.jobId;await refreshJobs();procedureMessage('Submitted to the local execution queue.');
+});
+bindProcedureButton('invalidateProcedure',async()=>{
+ const p=procedureSelected;if(!p)throw Error('Select a procedure.');
+ if(!confirm(`Record a policy change for ${p.procedure.project}? Its saved procedures will require fresh execution evidence.`))return;
+ await postJob('/api/procedures/policy',{project:p.procedure.project,expectedVersion:p.currentPolicy});await listProcedures(p.procedure.id);procedureMessage('Older procedures are blocked. Capture a successful reference under the new policy.');
+});
+
+// Poll only while the workflow panel is active; no background job submission.
+taskRefreshTimer=setInterval(()=>{if(!document.hidden&&!document.querySelector('[data-view="jobs"]').classList.contains('hidden'))refreshJobs();},1800);
+$('refreshEvents').onclick=refreshEvents;
+$('neuralFrame').addEventListener('load',()=>{if(state.events.length)sendNeural(state.events[0]);});
+$('copyConfig').onclick=async()=>{try{await navigator.clipboard.writeText($('sampleConfig').textContent);$('copyConfig').textContent='Copied';}catch{$('copyConfig').textContent='Select text to copy';}};
+$('copyCommand').onclick=async()=>{try{await navigator.clipboard.writeText('npm install && npm start');$('copyCommand').textContent='Copied';}catch{$('copyCommand').textContent='npm install && npm start';}};
+$('gatewayConnect').onclick=async()=>{state.apiToken=$('gatewayAuthToken').value.trim();$('gatewayAuthToken').value='';$('authStatus').textContent='Checking connection…';try{await api('/api/health');$('authStatus').textContent='Gateway authorized for this browser session.';await boot();}catch(e){state.apiToken='';$('authStatus').textContent='Authentication failed: '+e.message;}};
+async function boot(){renderCatalog();try{const [health,configured]=await Promise.all([api('/api/health'),api('/api/connections')]);state.online=true;state.connections=configured.items||[];configurePlanner(health.workflowPlannerEnabled===true);state.mutations=health.mutationsEnabled;state.jobsEnabled=health.tasksEnabled===true;$('openJarvis').hidden=false;$('configuredCount').textContent=String(state.connections.length).padStart(2,'0');$('liveCount').textContent=String(state.connections.filter(c=>c.status==='live').length).padStart(2,'0');$('gatewayStatus').textContent='LOCAL GATEWAY · ONLINE';$('leftStatus').textContent='Gateway ready';$('readyDot').classList.add('ready');$('policyText').textContent=state.mutations?'High-risk tools require an administrator approval passphrase and one-use human authorization.':'Tool approvals disabled. Only tools both allowlisted by the administrator and annotated read-only can execute.';renderConnections();}catch{$('gatewayStatus').textContent='STANDALONE CATALOG';$('leftStatus').textContent='Offline preview';$('catalogNotice').textContent='Offline preview: the 7 verified reference entries remain browsable. Launch the Node gateway to search the live registry, inspect servers, and execute tools.';}
+}
+boot();
+})();
+</script></body></html>

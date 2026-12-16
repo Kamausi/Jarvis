@@ -1,0 +1,30 @@
+{
+  "repo": "weightspacelabs/theta-200M",
+  "revision": "1ca50ef01360affdefa2f704371f9d51ba7291d8",
+  "assets": {
+    "config.json": {
+      "sha256": "2a89eb34d448f22d9832545ac3268d98dccdc65919d43df2cb0ad271b8699b59",
+      "bytes": 110
+    },
+    "model/config.json": {
+      "sha256": "3414d57c9febcd84e1485aa9ef6be6df58cd1f34dc2bc3bf9462e55c7a5ca39d",
+      "bytes": 41
+    },
+    "model/model.safetensors": {
+      "sha256": "b0cf54a408762e83673edb3308c3c2f752a840911eecf8090d5d78cdd1c12bbc",
+      "bytes": 864820232
+    },
+    "preprocessing/lape.safetensors": {
+      "sha256": "cec11468762c75ee42fb50ecc1a275e3705b546671613ec472113d44dc173178",
+      "bytes": 1628102752
+    },
+    "preprocessing/lape_config.json": {
+      "sha256": "4329e20491cbc5316718cf5aefb74ee56d650403607564e90349a0e015e15170",
+      "bytes": 440
+    },
+    "preprocessing/lape_index.json": {
+      "sha256": "b654ac413a57ae8324119bc1677ed066efb83c6dc8bc9f43325d25a91784d535",
+      "bytes": 117610114
+    }
+  }
+}

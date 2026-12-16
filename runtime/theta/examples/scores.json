@@ -1,0 +1,23 @@
+[
+  {
+    "name": "mlp-early.safetensors",
+    "epoch": 1,
+    "correct": 71,
+    "heldOut": 160,
+    "sha256": "6f132c247433964f395ee4163ef64b0b26e851ac995bc01ac367dcdd8a3a926d"
+  },
+  {
+    "name": "mlp-late.safetensors",
+    "epoch": 12,
+    "correct": 140,
+    "heldOut": 160,
+    "sha256": "b716a1270830f81e438836c469c8feb01426c5810bf90cb94909cd8e69f93a80"
+  },
+  {
+    "name": "linear.safetensors",
+    "epoch": 6,
+    "correct": 153,
+    "heldOut": 160,
+    "sha256": "fbca060ca845d0d0694cce010d20e0ef68996d6416c0d193f5a4a51dacc12bb5"
+  }
+]

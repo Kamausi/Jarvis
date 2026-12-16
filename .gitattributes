@@ -1,0 +1,3 @@
+# Shipped decoder contains a base64 WebAssembly payload and is hash-pinned.
+dist/speech/vosk-008.js -text -diff
+dist/speech/*.bin binary

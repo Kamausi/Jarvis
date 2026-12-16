@@ -1,0 +1,57 @@
+[
+  {
+    "id": "note-lower",
+    "goal": "Open the Release checklist note.",
+    "width": 480,
+    "height": 660,
+    "expected": {
+      "type": "click",
+      "box": [
+        30,
+        380,
+        450,
+        456
+      ]
+    }
+  },
+  {
+    "id": "note-upper",
+    "goal": "Open the Release checklist note.",
+    "width": 480,
+    "height": 660,
+    "expected": {
+      "type": "click",
+      "box": [
+        30,
+        160,
+        450,
+        236
+      ]
+    }
+  },
+  {
+    "id": "pin",
+    "goal": "Pin the current note.",
+    "width": 480,
+    "height": 660,
+    "expected": {
+      "type": "click",
+      "box": [
+        30,
+        270,
+        450,
+        346
+      ]
+    }
+  },
+  {
+    "id": "status",
+    "goal": "What is the note status? Answer with the single status word.",
+    "width": 480,
+    "height": 660,
+    "expected": {
+      "type": "answer",
+      "text": "Pinned"
+    }
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "connections": [
+    {
+      "id": "example_remote",
+      "name": "My MCP Service",
+      "url": "https://mcp.example.com/mcp",
+      "tokenEnv": "JARVIS_MCP_EXAMPLE_TOKEN",
+      "allowReadOnlyTools": ["get_info"]
+    }
+  ]
+}

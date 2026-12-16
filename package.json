@@ -1,16 +1,49 @@
 {
-  "name": "jarvis-core-starter",
-  "version": "0.4.0",
+  "name": "jarvis-os-consolidated",
+  "version": "0.33.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "^22.24.0 || ^24.24.0 || ^26.15.0"
+  },
   "scripts": {
     "start": "node src/server.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test --test-concurrency=1 test/*.test.js tests/apps*.test.mjs tests/pass33*.test.mjs tests/core.test.mjs tests/mcp.test.mjs tests/backup.test.mjs tests/downloads.test.mjs tests/tls.test.mjs tests/pass38-dashboard-preservation.test.mjs tests/pass39-bust-neural-core.test.mjs tests/pass39-static-bust.test.mjs tests/pass39-title-above-bust.test.mjs tests/pass40-orb-bust.test.mjs tests/pass42-procedural-neural-core.test.mjs tests/pass42-face-only.test.mjs tests/pass43-live-scene.test.mjs tests/pass44-facial-definition.test.mjs tests/pass46-core-correction.test.mjs tests/pass47-material-fidelity.test.mjs tests/pass49-cluster-refinement.test.mjs tests/pass50-composition.test.mjs tests/pass51-emerald-core.test.mjs tests/iphone-startup.test.cjs extensions/pass38/test/*.test.mjs",
+    "test:base": "node --test test/*.test.js",
+    "check": "node --check src/server.js && node --check src/inference.js && node --check src/apps-api.mjs && node --check src/apps-core.mjs && node --check src/download-api.mjs && node --check src/intelligence-api.mjs && node --check src/evidence-api.js && node --check src/workflow-compiler.mjs && node --check src/workflow-contract.mjs && node --check src/workflow-procedures.mjs && node --check src/workflow-api.mjs && node --check scripts/benchmark-millie.mjs && node --check scripts/evaluate-local-model.mjs && node --check scripts/handoff-actor.mjs && node --check scripts/memory-harness.mjs && node --check src/perception-api.mjs",
+    "test:python": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "test:browser": "python3 tests/browser_pass33.py",
+    "start:integrated": "node scripts/start-integrated.mjs",
+    "test:pass38": "node --test tests/pass38-dashboard-preservation.test.mjs extensions/pass38/test/*.test.mjs",
+    "test:pass40": "node --test tests/pass40-orb-bust.test.mjs tests/pass39-static-bust.test.mjs tests/pass39-title-above-bust.test.mjs",
+    "test:browser40": "python3 tests/browser_pass40.py",
+    "test:core43": "node --test tests/pass43-live-scene.test.mjs",
+    "test:core44": "node --test tests/pass44-facial-definition.test.mjs tests/pass43-live-scene.test.mjs",
+    "test:core46": "node --test tests/pass46-core-correction.test.mjs tests/pass43-live-scene.test.mjs tests/pass44-facial-definition.test.mjs",
+    "test:core47": "node --test tests/pass47-material-fidelity.test.mjs tests/pass46-core-correction.test.mjs tests/pass43-live-scene.test.mjs",
+    "test:core49": "node --test tests/pass49-cluster-refinement.test.mjs tests/pass47-material-fidelity.test.mjs tests/pass46-core-correction.test.mjs tests/pass43-live-scene.test.mjs",
+    "test:core50": "node --test tests/pass50-composition.test.mjs tests/pass49-cluster-refinement.test.mjs tests/pass46-core-correction.test.mjs",
+    "test:core51": "node --test tests/pass51-emerald-core.test.mjs tests/pass50-composition.test.mjs tests/pass43-live-scene.test.mjs",
+    "test:voice": "node --test --test-concurrency=1 test/voice-*.test.js test/realtime-voice.test.js",
+    "voice:media": "node scripts/voice-media.mjs",
+    "test:iphone": "node --test tests/iphone-startup.test.cjs",
+    "test:inference": "node --test --test-concurrency=1 test/inference.test.js",
+    "benchmark:millie": "node scripts/benchmark-millie.mjs",
+    "test:workflow": "node --test extensions/pass38/test/*.test.mjs",
+    "benchmark:models": "node scripts/evaluate-local-model.mjs",
+    "memory:evaluate": "node scripts/memory-harness.mjs evaluate",
+    "test:android": "npm --prefix native/android-client test",
+    "benchmark:compare": "node scripts/compare-inference.mjs",
+    "benchmark:browser": "node scripts/evaluate-browser-lab.mjs",
+    "benchmark:skills": "node scripts/benchmark-planner-skills.mjs",
+    "benchmark:storage": "node scripts/benchmark-storage.mjs",
+    "benchmark:gui": "node scripts/compare-gui-models.mjs"
   },
-  "engines": {
-    "node": ">=22"
+  "optionalDependencies": {
+    "firebase-admin": "14.6.0"
   },
   "dependencies": {
-    "firebase-admin": "^13.0.0"
+    "@modelcontextprotocol/client": "2.5.0",
+    "tool-prune": "0.4.0"
   }
 }

@@ -1,0 +1,5 @@
+{
+  "connections": [
+    {"id":"demo_local","name":"JARVIS Local Test MCP", "url":"http://127.0.0.1:3999/mcp", "allowReadOnlyTools":["get_info"]}
+  ]
+}

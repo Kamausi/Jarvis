@@ -1,0 +1,15 @@
+{
+  "name": "jarvis-android-client",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "android:add": "npm run build && cap add android && python3 scripts/patch-android.py",
+    "android:sync": "npm run build && cap sync android && python3 scripts/patch-android.py",
+    "android:patch": "python3 scripts/patch-android.py",
+    "test": "node --test tests/*.test.mjs && python3 -m unittest discover -s tests -p 'test_*.py'"
+  },
+  "dependencies": {"@capacitor/core":"7.4.0","@capacitor/android":"7.4.0"},
+  "devDependencies": {"@capacitor/cli":"7.4.0"}
+}

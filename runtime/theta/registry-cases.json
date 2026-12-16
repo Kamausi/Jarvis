@@ -1,0 +1,113 @@
+{
+  "format": "jarvis.registry.examples.v1",
+  "records": [
+    {
+      "id": "6f132c247433964f395ee4163ef64b0b26e851ac995bc01ac367dcdd8a3a926d",
+      "bytes": 66528,
+      "parameters": 16560,
+      "family": "MLP",
+      "role": "classification",
+      "report": {
+        "suiteHash": "712f6b99227b510ca6fb399521e5cb4ea485a15697a5f539c1a9e9246a988055",
+        "suite": "Synthetic MLP",
+        "passed": "0001100100100101110010000001111101100111000000010000000101110111000010000101011001011000011001100111000111101001110001000100100111010110011001011011101001100010",
+        "p95Ms": 0.024714,
+        "peakMiB": 303.5,
+        "hardware": "CPU x86_64 / 1 thread",
+        "at": "2026-12-10T18:34:14.570Z"
+      },
+      "name": "mlp-early.safetensors",
+      "parentId": null
+    },
+    {
+      "id": "b716a1270830f81e438836c469c8feb01426c5810bf90cb94909cd8e69f93a80",
+      "bytes": 66528,
+      "parameters": 16560,
+      "family": "MLP",
+      "role": "classification",
+      "report": {
+        "suiteHash": "712f6b99227b510ca6fb399521e5cb4ea485a15697a5f539c1a9e9246a988055",
+        "suite": "Synthetic MLP",
+        "passed": "1011101100111111111111110011111111110111111111111111111111111111011111111111011111111111111011110111111111111011111101111111111111011110011111111111101110110110",
+        "p95Ms": 0.027587,
+        "peakMiB": 303.48,
+        "hardware": "CPU x86_64 / 1 thread",
+        "at": "2026-12-10T18:34:18.499Z"
+      },
+      "name": "mlp-late.safetensors",
+      "parentId": "6f132c247433964f395ee4163ef64b0b26e851ac995bc01ac367dcdd8a3a926d"
+    },
+    {
+      "id": "38082f876f9f4af5f8faff0bbc27c49f93b128ec2df5367e25dfa4948066caa9",
+      "bytes": 67112,
+      "parameters": 16560,
+      "family": "MLP",
+      "role": "classification",
+      "report": {
+        "suiteHash": "712f6b99227b510ca6fb399521e5cb4ea485a15697a5f539c1a9e9246a988055",
+        "suite": "Synthetic MLP",
+        "passed": "1011101100111111111111110001111111011111110111111111110111111111011111111111011111111111111011100111111111111010111101111101111111011111011101111111101110110010",
+        "p95Ms": 0.062804,
+        "peakMiB": 303.375,
+        "hardware": "CPU x86_64 / 1 thread",
+        "at": "2026-12-10T18:34:22.502Z"
+      },
+      "name": "theta-mlp-candidate-0.safetensors",
+      "parentId": "b716a1270830f81e438836c469c8feb01426c5810bf90cb94909cd8e69f93a80"
+    },
+    {
+      "id": "f6c73ebfe4bacaf5190928e8c04b3bcf7e10d9102687a26b6bafc32fc0bfa9ae",
+      "bytes": 67112,
+      "parameters": 16560,
+      "family": "MLP",
+      "role": "classification",
+      "report": {
+        "suiteHash": "712f6b99227b510ca6fb399521e5cb4ea485a15697a5f539c1a9e9246a988055",
+        "suite": "Synthetic MLP",
+        "passed": "1011101100111111111111111001111110111111110111111111110111111111011111111111011111111111111011100111111111111010111101111111111111011111011111111111101110110010",
+        "p95Ms": 0.058827,
+        "peakMiB": 303.066,
+        "hardware": "CPU x86_64 / 1 thread",
+        "at": "2026-12-10T18:34:26.050Z"
+      },
+      "name": "theta-mlp-candidate-10.safetensors",
+      "parentId": "b716a1270830f81e438836c469c8feb01426c5810bf90cb94909cd8e69f93a80"
+    },
+    {
+      "id": "da76b6f3df6c02f289aaaac95c618b1e2e45e39b53bdedd760d5b54c9ce3d277",
+      "bytes": 20664,
+      "parameters": 5130,
+      "family": "Linear",
+      "role": "classification",
+      "report": {
+        "suiteHash": "96abc833773c250af74e6bd98af2766c58b3de099ea1117464ff91ce615f5cc0",
+        "suite": "Synthetic Linear",
+        "passed": "0110100101011111111011100110010101111001110101111001111110101000110101110111011100100000111010111100111001100010110111000110100010001010011110100011011100000101",
+        "p95Ms": 0.011976,
+        "peakMiB": 302.41,
+        "hardware": "CPU x86_64 / 1 thread",
+        "at": "2026-12-10T18:34:33.747Z"
+      },
+      "name": "linear-early.safetensors",
+      "parentId": null
+    },
+    {
+      "id": "fbca060ca845d0d0694cce010d20e0ef68996d6416c0d193f5a4a51dacc12bb5",
+      "bytes": 20664,
+      "parameters": 5130,
+      "family": "Linear",
+      "role": "classification",
+      "report": {
+        "suiteHash": "96abc833773c250af74e6bd98af2766c58b3de099ea1117464ff91ce615f5cc0",
+        "suite": "Synthetic Linear",
+        "passed": "1111111111111111111111101111110111110111111111111111111111111111111111111111111111111111111111111111111101110111011111111110111111111111111111111111111111111111",
+        "p95Ms": 0.016541,
+        "peakMiB": 302.422,
+        "hardware": "CPU x86_64 / 1 thread",
+        "at": "2026-12-10T18:34:37.639Z"
+      },
+      "name": "linear.safetensors",
+      "parentId": "da76b6f3df6c02f289aaaac95c618b1e2e45e39b53bdedd760d5b54c9ce3d277"
+    }
+  ]
+}

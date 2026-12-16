@@ -1,0 +1,756 @@
+
+> jarvis-os-consolidated@0.33.0 test
+> node --test --test-concurrency=1 test/*.test.js tests/apps*.test.mjs tests/pass33*.test.mjs tests/core.test.mjs tests/mcp.test.mjs tests/backup.test.mjs tests/downloads.test.mjs tests/tls.test.mjs tests/pass38-dashboard-preservation.test.mjs tests/pass39-bust-neural-core.test.mjs tests/pass39-static-bust.test.mjs tests/pass39-title-above-bust.test.mjs tests/pass40-orb-bust.test.mjs tests/pass42-procedural-neural-core.test.mjs tests/pass42-face-only.test.mjs tests/pass43-live-scene.test.mjs tests/pass44-facial-definition.test.mjs tests/pass46-core-correction.test.mjs tests/pass47-material-fidelity.test.mjs tests/pass49-cluster-refinement.test.mjs tests/pass50-composition.test.mjs tests/pass51-emerald-core.test.mjs
+
+TAP version 13
+# (node:3638) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: development API requires bearer authentication and never exposes the secret in config
+ok 1 - development API requires bearer authentication and never exposes the secret in config
+  ---
+  duration_ms: 35.155118
+  type: 'test'
+  ...
+# Subtest: workspace writes use revision compare-and-swap
+ok 2 - workspace writes use revision compare-and-swap
+  ---
+  duration_ms: 15.465132
+  type: 'test'
+  ...
+# Subtest: history append, imports, and pagination are idempotent
+ok 3 - history append, imports, and pagination are idempotent
+  ---
+  duration_ms: 21.287415
+  type: 'test'
+  ...
+# Subtest: assistant works deterministically with generation disabled even with no local model running
+ok 4 - assistant works deterministically with generation disabled even with no local model running
+  ---
+  duration_ms: 6.010277
+  type: 'test'
+  ...
+# Subtest: external-agent bridge advertises approval-by-default and stores idempotent ChatGPT dot handoffs
+ok 5 - external-agent bridge advertises approval-by-default and stores idempotent ChatGPT dot handoffs
+  ---
+  duration_ms: 15.387686
+  type: 'test'
+  ...
+# Subtest: static serving blocks traversal and preserves SPA fallback
+ok 6 - static serving blocks traversal and preserves SPA fallback
+  ---
+  duration_ms: 7.968001
+  type: 'test'
+  ...
+# (node:3649) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: catalog accessible only to authenticated owner and origin spoof rejected
+ok 7 - catalog accessible only to authenticated owner and origin spoof rejected
+  ---
+  duration_ms: 44.367176
+  type: 'test'
+  ...
+# Subtest: File Vault capability reports integrated availability without claiming model inference
+ok 8 - File Vault capability reports integrated availability without claiming model inference
+  ---
+  duration_ms: 12.765679
+  type: 'test'
+  ...
+# Subtest: actual installed notes, checklist, and widgets persist through authenticated API
+ok 9 - actual installed notes, checklist, and widgets persist through authenticated API
+  ---
+  duration_ms: 38.531652
+  type: 'test'
+  ...
+# Subtest: catalog-only integration stays unavailable and plugin directory never implies connection
+ok 10 - catalog-only integration stays unavailable and plugin directory never implies connection
+  ---
+  duration_ms: 15.793407
+  type: 'test'
+  ...
+# (node:3660) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: built-in catalog contains six verified schema v1 definitions and no executable packages
+ok 11 - built-in catalog contains six verified schema v1 definitions and no executable packages
+  ---
+  duration_ms: 0.734989
+  type: 'test'
+  ...
+# Subtest: installation survives restart and idempotency keys cannot be reused for different payloads
+ok 12 - installation survives restart and idempotency keys cannot be reused for different payloads
+  ---
+  duration_ms: 22.214144
+  type: 'test'
+  ...
+# Subtest: notes are user-and-app scoped, use revisions and survive restart
+ok 13 - notes are user-and-app scoped, use revisions and survive restart
+  ---
+  duration_ms: 11.441662
+  type: 'test'
+  ...
+# Subtest: install requires explicit approval for privileged capability and rejects untrusted manifests
+ok 14 - install requires explicit approval for privileged capability and rejects untrusted manifests
+  ---
+  duration_ms: 9.073769
+  type: 'test'
+  ...
+# Subtest: templates are rendered as untrusted plain text and create installable personal definitions
+ok 15 - templates are rendered as untrusted plain text and create installable personal definitions
+  ---
+  duration_ms: 9.650038
+  type: 'test'
+  ...
+# Subtest: dashboard widget placement requires installed widget and is reversible
+ok 16 - dashboard widget placement requires installed widget and is reversible
+  ---
+  duration_ms: 8.110166
+  type: 'test'
+  ...
+# Subtest: removal keeps or deletes app data according to explicit choice
+ok 17 - removal keeps or deletes app data according to explicit choice
+  ---
+  duration_ms: 11.016552
+  type: 'test'
+  ...
+# Subtest: plugin costs are explicitly categorized, unverified never leaks into free filter
+ok 18 - plugin costs are explicitly categorized, unverified never leaks into free filter
+  ---
+  duration_ms: 0.526344
+  type: 'test'
+  ...
+# Subtest: deleting a note requires the matching revision and never deletes another owner record
+ok 19 - deleting a note requires the matching revision and never deletes another owner record
+  ---
+  duration_ms: 10.496826
+  type: 'test'
+  ...
+# Subtest: encrypted snapshot can preview and restore approved JSON data
+ok 20 - encrypted snapshot can preview and restore approved JSON data
+  ---
+  duration_ms: 141.823907
+  type: 'test'
+  ...
+# Subtest: wrong password or missing typed confirmation cannot restore
+ok 21 - wrong password or missing typed confirmation cannot restore
+  ---
+  duration_ms: 86.509014
+  type: 'test'
+  ...
+# Subtest: symlink files are never included and suspicious names are refused
+ok 22 - symlink files are never included and suspicious names are refused
+  ---
+  duration_ms: 47.470348
+  type: 'test'
+  ...
+# Subtest: backups contain no raw credentials or hidden workspaces
+ok 23 - backups contain no raw credentials or hidden workspaces
+  ---
+  duration_ms: 42.338275
+  type: 'test'
+  ...
+# Subtest: ranked fixed-option decision returns evidence and review for uncertainty
+ok 24 - ranked fixed-option decision returns evidence and review for uncertainty
+  ---
+  duration_ms: 1.134322
+  type: 'test'
+  ...
+# Subtest: cannot force confident auto action from ambiguous options
+ok 25 - cannot force confident auto action from ambiguous options
+  ---
+  duration_ms: 6.420787
+  type: 'test'
+  ...
+# Subtest: context assembly stays within declared character budget and reports dropped sources
+ok 26 - context assembly stays within declared character budget and reports dropped sources
+  ---
+  duration_ms: 0.365411
+  type: 'test'
+  ...
+# Subtest: rejects duplicate candidate ids and forbidden choice types
+ok 27 - rejects duplicate candidate ids and forbidden choice types
+  ---
+  duration_ms: 0.306562
+  type: 'test'
+  ...
+# Subtest: triage keeps external writes requiring review
+ok 28 - triage keeps external writes requiring review
+  ---
+  duration_ms: 0.400885
+  type: 'test'
+  ...
+# Subtest: game adapter reset step state replay is deterministic and bounded
+ok 29 - game adapter reset step state replay is deterministic and bounded
+  ---
+  duration_ms: 1.340533
+  type: 'test'
+  ...
+# Subtest: chunk planner covers every byte exactly with 8 MiB ceiling
+ok 30 - chunk planner covers every byte exactly with 8 MiB ceiling
+  ---
+  duration_ms: 1.014541
+  type: 'test'
+  ...
+# Subtest: unsafe URLs, credentials, reserved paths and non-public targets are rejected
+ok 31 - unsafe URLs, credentials, reserved paths and non-public targets are rejected
+  ---
+  duration_ms: 4.30136
+  type: 'test'
+  ...
+# Subtest: range download assembles exact bytes and writes a checksum receipt
+ok 32 - range download assembles exact bytes and writes a checksum receipt
+  ---
+  duration_ms: 102.656916
+  type: 'test'
+  ...
+# Subtest: selected source addresses really bind separate worker connections
+ok 33 - selected source addresses really bind separate worker connections
+  ---
+  duration_ms: 83.902291
+  type: 'test'
+  ...
+# Subtest: requires explicit data-use consent and validates selected adapters
+ok 34 - requires explicit data-use consent and validates selected adapters
+  ---
+  duration_ms: 6.969575
+  type: 'test'
+  ...
+# Subtest: server without ranges safely uses one stream
+ok 35 - server without ranges safely uses one stream
+  ---
+  duration_ms: 27.068718
+  type: 'test'
+  ...
+# Subtest: missing strong validator falls back rather than combining unverifiable versions
+ok 36 - missing strong validator falls back rather than combining unverifiable versions
+  ---
+  duration_ms: 20.831408
+  type: 'test'
+  ...
+# Subtest: chunked single-stream response remains size bounded and verifies content
+ok 37 - chunked single-stream response remains size bounded and verifies content
+  ---
+  duration_ms: 21.498595
+  type: 'test'
+  ...
+# Subtest: pause and restart retain completed chunks and resume exact file
+ok 38 - pause and restart retain completed chunks and resume exact file
+  ---
+  duration_ms: 637.386791
+  type: 'test'
+  ...
+# Subtest: changed validator on resume stops without mixing file versions
+ok 39 - changed validator on resume stops without mixing file versions
+  ---
+  duration_ms: 97.72121
+  type: 'test'
+  ...
+# Subtest: malformed Content-Range is rejected, not marked completed
+ok 40 - malformed Content-Range is rejected, not marked completed
+  ---
+  duration_ms: 19.868785
+  type: 'test'
+  ...
+# Subtest: a 206 with a new ETag is rejected during transfer
+ok 41 - a 206 with a new ETag is rejected during transfer
+  ---
+  duration_ms: 20.614727
+  type: 'test'
+  ...
+# Subtest: bounded transient retries recover a 503 response
+ok 42 - bounded transient retries recover a 503 response
+  ---
+  duration_ms: 50.230607
+  type: 'test'
+  ...
+# Subtest: checksum mismatch never publishes a complete file
+ok 43 - checksum mismatch never publishes a complete file
+  ---
+  duration_ms: 49.83477
+  type: 'test'
+  ...
+# Subtest: completed destination names are never overwritten
+ok 44 - completed destination names are never overwritten
+  ---
+  duration_ms: 97.544467
+  type: 'test'
+  ...
+# Subtest: cancel clears only its unfinished staging file and cannot delete another owner job
+ok 45 - cancel clears only its unfinished staging file and cannot delete another owner job
+  ---
+  duration_ms: 86.683928
+  type: 'test'
+  ...
+# Subtest: redirects cannot be used to download a local admin endpoint
+ok 46 - redirects cannot be used to download a local admin endpoint
+  ---
+  duration_ms: 21.146473
+  type: 'test'
+  ...
+# Subtest: download size limit is enforced before reserving disk
+ok 47 - download size limit is enforced before reserving disk
+  ---
+  duration_ms: 20.424213
+  type: 'test'
+  ...
+# Subtest: idempotency key returns same job but refuses changed intent
+ok 48 - idempotency key returns same job but refuses changed intent
+  ---
+  duration_ms: 50.990919
+  type: 'test'
+  ...
+# Subtest: URLs with query secrets are not included in public status or receipts
+ok 49 - URLs with query secrets are not included in public status or receipts
+  ---
+  duration_ms: 50.876237
+  type: 'test'
+  ...
+# Subtest: zero-byte files finish safely
+ok 50 - zero-byte files finish safely
+  ---
+  duration_ms: 21.627308
+  type: 'test'
+  ...
+# Subtest: only one manager may use a download state directory at a time
+ok 51 - only one manager may use a download state directory at a time
+  ---
+  duration_ms: 10.5321
+  type: 'test'
+  ...
+# Subtest: modified on-disk chunks fail verification before resume
+ok 52 - modified on-disk chunks fail verification before resume
+  ---
+  duration_ms: 103.251427
+  type: 'test'
+  ...
+# Subtest: resume does not silently switch to a different selected adapter
+ok 53 - resume does not silently switch to a different selected adapter
+  ---
+  duration_ms: 81.941499
+  type: 'test'
+  ...
+# Subtest: faster source-bound worker takes more chunks from the shared queue
+ok 54 - faster source-bound worker takes more chunks from the shared queue
+  ---
+  duration_ms: 80.964724
+  type: 'test'
+  ...
+# Subtest: demo MCP session negotiates protocol, lists tools, and executes approved read-only call
+ok 55 - demo MCP session negotiates protocol, lists tools, and executes approved read-only call
+  ---
+  duration_ms: 35.288609
+  type: 'test'
+  ...
+# Subtest: only allowlisted MCP catalog servers are connectable
+ok 56 - only allowlisted MCP catalog servers are connectable
+  ---
+  duration_ms: 0.290879
+  type: 'test'
+  ...
+# (node:3726) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: downloads and intelligence share the same authenticated process as Apps
+ok 57 - downloads and intelligence share the same authenticated process as Apps
+  ---
+  duration_ms: 69.705052
+  type: 'test'
+  ...
+# Subtest: File Vault and Trust Kernel are available through existing JARVIS routes
+ok 58 - File Vault and Trust Kernel are available through existing JARVIS routes
+  ---
+  duration_ms: 1434.899104
+  type: 'test'
+  ...
+# Subtest: File Vault saves local text, and File Reader uses selected approved references
+ok 59 - File Vault saves local text, and File Reader uses selected approved references
+  ---
+  duration_ms: 2102.525856
+  type: 'test'
+  ...
+# (node:3787) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Only approved neural canvas renderer changes from locked Pass 33 source
+ok 60 - Only approved neural canvas renderer changes from locked Pass 33 source
+  ---
+  duration_ms: 14.610281
+  type: 'test'
+  ...
+# Subtest: integrated dashboard, separate full bust, and workbench serve without replacing each other
+ok 61 - integrated dashboard, separate full bust, and workbench serve without replacing each other
+  ---
+  duration_ms: 49.737575
+  type: 'test'
+  ...
+# Subtest: agent API proxy stays loopback, forwards token, blocks cross-origin writes
+ok 62 - agent API proxy stays loopback, forwards token, blocks cross-origin writes
+  ---
+  duration_ms: 19.21669
+  type: 'test'
+  ...
+# Subtest: Pass 33 reference remains recoverable and unmodified
+ok 63 - Pass 33 reference remains recoverable and unmodified
+  ---
+  duration_ms: 7.385563
+  type: 'test'
+  ...
+# Subtest: approved bust replaces the dashboard neural renderer, without replacing dashboard layout
+ok 64 - approved bust replaces the dashboard neural renderer, without replacing dashboard layout
+  ---
+  duration_ms: 9.31042
+  type: 'test'
+  ...
+# Subtest: bust model has 39K approved earless/lip-mapped points
+ok 65 - bust model has 39K approved earless/lip-mapped points
+  ---
+  duration_ms: 8.435766
+  type: 'test'
+  ...
+# Subtest: dashboard neural bust ignores changing spin and drag angles
+ok 66 - dashboard neural bust ignores changing spin and drag angles
+  ---
+  duration_ms: 786.035048
+  type: 'test'
+  ...
+# Subtest: GPU ripple animation remains active while bust orientation is locked
+ok 67 - GPU ripple animation remains active while bust orientation is locked
+  ---
+  duration_ms: 601.212614
+  type: 'test'
+  ...
+# Subtest: only approved renderer script is touched (original dashboard markup stays locked)
+ok 68 - only approved renderer script is touched (original dashboard markup stays locked)
+  ---
+  duration_ms: 4.326698
+  type: 'test'
+  ...
+# Subtest: JARVIS and NEURAL DATA CORE title sits above the stationary bust, not over its mouth
+ok 69 - JARVIS and NEURAL DATA CORE title sits above the stationary bust, not over its mouth
+  ---
+  duration_ms: 7.10616
+  type: 'test'
+  ...
+# Subtest: face and orb share one fitted frame, while CPU and GPU keep the same face projection
+ok 70 - face and orb share one fitted frame, while CPU and GPU keep the same face projection
+  ---
+  duration_ms: 4.69954
+  type: 'test'
+  ...
+# Subtest: neural renderer constructs actual spherical back and foreground orbit layers
+ok 71 - neural renderer constructs actual spherical back and foreground orbit layers
+  ---
+  duration_ms: 7.221164
+  type: 'test'
+  ...
+# Subtest: orb decoration is behind and ahead of the unchanged bust, title stays above
+ok 72 - orb decoration is behind and ahead of the unchanged bust, title stays above
+  ---
+  duration_ms: 4.097582
+  type: 'test'
+  ...
+# Subtest: original Pass 33 dashboard markup is identical, and approved bust remains static
+ok 73 - original Pass 33 dashboard markup is identical, and approved bust remains static
+  ---
+  duration_ms: 8.718263
+  type: 'test'
+  ...
+# Subtest: Neural core asset is a true face-only 39k cloud without neck or shoulders
+ok 74 - Neural core asset is a true face-only 39k cloud without neck or shoulders
+  ---
+  duration_ms: 51.58416
+  type: 'test'
+  ...
+# Subtest: tool telemetry activates face/orb, not a deleted shoulder
+ok 75 - tool telemetry activates face/orb, not a deleted shoulder
+  ---
+  duration_ms: 9.649678
+  type: 'test'
+  ...
+# Subtest: renderer does not paste a reference image or embed an image data URI
+ok 76 - renderer does not paste a reference image or embed an image data URI
+  ---
+  duration_ms: 11.890468
+  type: 'test'
+  ...
+# Subtest: live orb has dense luminous atmosphere and two independently drawn orbital layers
+ok 77 - live orb has dense luminous atmosphere and two independently drawn orbital layers
+  ---
+  duration_ms: 1.632933
+  type: 'test'
+  ...
+# Subtest: original dashboard and agreed static 39k bust remain intact
+ok 78 - original dashboard and agreed static 39k bust remain intact
+  ---
+  duration_ms: 8.133851
+  type: 'test'
+  ...
+# Subtest: no overlay disables the heading and signal updates still connect
+ok 79 - no overlay disables the heading and signal updates still connect
+  ---
+  duration_ms: 5.174345
+  type: 'test'
+  ...
+# Subtest: live core exposes versioned geometry diagnostics rather than only SVG markup
+ok 80 - live core exposes versioned geometry diagnostics rather than only SVG markup
+  ---
+  duration_ms: 459.030677
+  type: 'test'
+  ...
+# Subtest: orb particle and ring positions change at idle, not just opacity
+ok 81 - orb particle and ring positions change at idle, not just opacity
+  ---
+  duration_ms: 838.886641
+  type: 'test'
+  ...
+# Subtest: face is forward-facing under pointer rotation, while shimmer evolves with time
+ok 82 - face is forward-facing under pointer rotation, while shimmer evolves with time
+  ---
+  duration_ms: 944.344034
+  type: 'test'
+  ...
+# Subtest: signals visibly modulate the core without stopping decorative idle animation
+ok 83 - signals visibly modulate the core without stopping decorative idle animation
+  ---
+  duration_ms: 791.766675
+  type: 'test'
+  ...
+# Subtest: original face-only positions remain intact and background artwork is absent
+ok 84 - original face-only positions remain intact and background artwork is absent
+  ---
+  duration_ms: 11.935526
+  type: 'test'
+  ...
+# Subtest: face particles retain normals sampled from the original triangles, not radial estimates
+ok 85 - face particles retain normals sampled from the original triangles, not radial estimates
+  ---
+  duration_ms: 6.347867
+  type: 'test'
+  ...
+# Subtest: face budget is spent on the visible face, not occluded skull layers
+ok 86 - face budget is spent on the visible face, not occluded skull layers
+  ---
+  duration_ms: 3.249202
+  type: 'test'
+  ...
+# Subtest: facial recesses and lit surfaces have sufficient contrast to reveal features
+ok 87 - facial recesses and lit surfaces have sufficient contrast to reveal features
+  ---
+  duration_ms: 11.961445
+  type: 'test'
+  ...
+# Subtest: projection preserves lower facial proportions under the fixed, rigid forward pose
+ok 88 - projection preserves lower facial proportions under the fixed, rigid forward pose
+  ---
+  duration_ms: 466.458412
+  type: 'test'
+  ...
+# Subtest: GPU canvas declares premultiplied output consistently with its particle shader
+ok 89 - GPU canvas declares premultiplied output consistently with its particle shader
+  ---
+  duration_ms: 472.88456
+  type: 'test'
+  ...
+# Subtest: face transform is continuous: no gap across the old forehead split
+ok 90 - face transform is continuous: no gap across the old forehead split
+  ---
+  duration_ms: 3.648985
+  type: 'test'
+  ...
+# Subtest: eye to mouth proportions are preserved: lower face is a rigid pose, not a squash
+ok 91 - eye to mouth proportions are preserved: lower face is a rigid pose, not a squash
+  ---
+  duration_ms: 1.077165
+  type: 'test'
+  ...
+# Subtest: crown adjustment is bounded and has no abrupt cut in the surface slope
+ok 92 - crown adjustment is bounded and has no abrupt cut in the surface slope
+  ---
+  duration_ms: 1.864943
+  type: 'test'
+  ...
+# Subtest: sphere grid edges connect actual shared 3D vertices, with both hemispheres
+ok 93 - sphere grid edges connect actual shared 3D vertices, with both hemispheres
+  ---
+  duration_ms: 8.984694
+  type: 'test'
+  ...
+# Subtest: sphere energy is localized, not a uniformly glowing wire cage
+ok 94 - sphere energy is localized, not a uniformly glowing wire cage
+  ---
+  duration_ms: 4.702123
+  type: 'test'
+  ...
+# Subtest: hero connections are brighter than background lattice without dropping connectivity
+ok 95 - hero connections are brighter than background lattice without dropping connectivity
+  ---
+  duration_ms: 0.873447
+  type: 'test'
+  ...
+# Subtest: eye lights use short luminous almond apertures instead of slit-like bars
+ok 96 - eye lights use short luminous almond apertures instead of slit-like bars
+  ---
+  duration_ms: 1.089444
+  type: 'test'
+  ...
+# Subtest: facial particle accents are bounded and static in model space
+ok 97 - facial particle accents are bounded and static in model space
+  ---
+  duration_ms: 2.701796
+  type: 'test'
+  ...
+# Subtest: all source face coordinates, normals and surface samples stay identical to Pass 46
+ok 98 - all source face coordinates, normals and surface samples stay identical to Pass 46
+  ---
+  duration_ms: 1.96553
+  type: 'test'
+  ...
+# Subtest: hotspots land on the visible spherical surface beside the face, not deep inside it
+ok 99 - hotspots land on the visible spherical surface beside the face, not deep inside it
+  ---
+  duration_ms: 3.205205
+  type: 'test'
+  ...
+# Subtest: boundary wisps add a bounded deterministic 3D density layer
+ok 100 - boundary wisps add a bounded deterministic 3D density layer
+  ---
+  duration_ms: 63.515875
+  type: 'test'
+  ...
+# Subtest: veil preserves eyes and central features, and emphasizes the face boundary
+ok 101 - veil preserves eyes and central features, and emphasizes the face boundary
+  ---
+  duration_ms: 0.965857
+  type: 'test'
+  ...
+# Subtest: wisps drift continuously at idle but do not move the facial geometry
+ok 102 - wisps drift continuously at idle but do not move the facial geometry
+  ---
+  duration_ms: 26.857845
+  type: 'test'
+  ...
+# Subtest: equator is still concentric at every ring phase and display size
+ok 103 - equator is still concentric at every ring phase and display size
+  ---
+  duration_ms: 1.416486
+  type: 'test'
+  ...
+# Subtest: source face geometry and normals remain unchanged through the refinement
+ok 104 - source face geometry and normals remain unchanged through the refinement
+  ---
+  duration_ms: 1.43814
+  type: 'test'
+  ...
+# Subtest: small node bloom can render without adding a star cross to every point
+ok 105 - small node bloom can render without adding a star cross to every point
+  ---
+  duration_ms: 0.88173
+  type: 'test'
+  ...
+# Subtest: boundary veil does not change the following eye-light composite or opacity
+ok 106 - boundary veil does not change the following eye-light composite or opacity
+  ---
+  duration_ms: 49.652602
+  type: 'test'
+  ...
+# Subtest: eye spacing matches the sphere-relative target without reshaping the source face
+ok 107 - eye spacing matches the sphere-relative target without reshaping the source face
+  ---
+  duration_ms: 2.665361
+  type: 'test'
+  ...
+# Subtest: emission, coverage and fleck size vary spatially, deterministically, without repositioning particles
+ok 108 - emission, coverage and fleck size vary spatially, deterministically, without repositioning particles
+  ---
+  duration_ms: 7.89553
+  type: 'test'
+  ...
+# Subtest: local masks protect eyes and lips but admit clusters through brow and cheek boundaries
+ok 109 - local masks protect eyes and lips but admit clusters through brow and cheek boundaries
+  ---
+  duration_ms: 1.011436
+  type: 'test'
+  ...
+# Subtest: boundary clouds have uneven populations and real depth spread instead of eight identical shell blobs
+ok 110 - boundary clouds have uneven populations and real depth spread instead of eight identical shell blobs
+  ---
+  duration_ms: 29.301603
+  type: 'test'
+  ...
+# Subtest: title is registered to the upper sphere cap and remains above the face
+ok 111 - title is registered to the upper sphere cap and remains above the face
+  ---
+  duration_ms: 1.096794
+  type: 'test'
+  ...
+# Subtest: wider orbital planes retain the centered equator at opposite phase angles
+ok 112 - wider orbital planes retain the centered equator at opposite phase angles
+  ---
+  duration_ms: 0.977955
+  type: 'test'
+  ...
+# Subtest: retains the exact face sample bytes and the original dashboard page markup
+ok 113 - retains the exact face sample bytes and the original dashboard page markup
+  ---
+  duration_ms: 7.060635
+  type: 'test'
+  ...
+# Subtest: sphere fills at least 90 percent of the available dimension and is vertically centered
+ok 114 - sphere fills at least 90 percent of the available dimension and is vertically centered
+  ---
+  duration_ms: 2.942028
+  type: 'test'
+  ...
+# Subtest: fuller sphere retains centered orbital planes and safe horizontal endpoints
+ok 115 - fuller sphere retains centered orbital planes and safe horizontal endpoints
+  ---
+  duration_ms: 2.378889
+  type: 'test'
+  ...
+# Subtest: micro-field contains thousands of deterministic, surface-anchored and spherical points
+ok 116 - micro-field contains thousands of deterministic, surface-anchored and spherical points
+  ---
+  duration_ms: 47.890674
+  type: 'test'
+  ...
+# Subtest: micro-field evolves without rotating the facial pose
+ok 117 - micro-field evolves without rotating the facial pose
+  ---
+  duration_ms: 1.139008
+  type: 'test'
+  ...
+# Subtest: face emission separates high-lit planes from recesses without flattening the entire face
+ok 118 - face emission separates high-lit planes from recesses without flattening the entire face
+  ---
+  duration_ms: 1.054411
+  type: 'test'
+  ...
+# Subtest: eye flare is horizontal and substantially wider than the preserved aperture
+ok 119 - eye flare is horizontal and substantially wider than the preserved aperture
+  ---
+  duration_ms: 0.736601
+  type: 'test'
+  ...
+# Subtest: emerald palette is scoped to the neural panel, not the entire application
+ok 120 - emerald palette is scoped to the neural panel, not the entire application
+  ---
+  duration_ms: 3.535674
+  type: 'test'
+  ...
+# Subtest: surface coordinates and sample normals remain byte-for-byte unchanged
+ok 121 - surface coordinates and sample normals remain byte-for-byte unchanged
+  ---
+  duration_ms: 1.033809
+  type: 'test'
+  ...
+# Subtest: real HTTPS accepts a trusted test certificate and rejects untrusted TLS
+ok 122 - real HTTPS accepts a trusted test certificate and rejects untrusted TLS
+  ---
+  duration_ms: 344.661774
+  type: 'test'
+  ...
+1..122
+# tests 122
+# suites 0
+# pass 122
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13581.652452

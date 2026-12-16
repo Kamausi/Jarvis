@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "description": "Hand-authored acceptance records based on JARVIS project requirements. Notes and queries are synthetic. Production data is never used.",
+  "notes": [
+    {"id":"dashboard-old","project":"JARVIS","text":"Earlier dashboard sketch proposed a rotating full bust in the neural sphere."},
+    {"id":"dashboard-approved","project":"JARVIS","supersedes":"dashboard-old","text":"The approved dashboard neural core shows a stationary face in the animated sphere. Keep the original layout."},
+    {"id":"startup","project":"JARVIS","text":"For iPhone startup, open the private HTTPS dashboard in Safari. The attachment preview may show recovery text."},
+    {"id":"inference","project":"JARVIS","text":"The Node host reads JARVIS_PROVIDER to select an inference provider. The mobile dashboard can display its reported model."},
+    {"id":"millie-port","project":"JARVIS","text":"The default Millie server endpoint uses port 28297 on loopback. JARVIS requests a stream."},
+    {"id":"standard-port","project":"JARVIS","text":"The standard llama.cpp server endpoint uses port 8080 on loopback."},
+    {"id":"fleet","project":"JARVIS","text":"Completed procedure steps have a durable checkpoint. After interruption an uncertain operation needs operator review."},
+    {"id":"workflow","project":"JARVIS","text":"Replacements must pass a held-out regression case and improve upon the frozen baseline before promotion."},
+    {"id":"permissions","project":"JARVIS","text":"Learned procedures use explicitly configured read-only MCP tools. Mutation jobs have a separate approval policy."},
+    {"id":"evidence","project":"JARVIS","text":"File Vault similarity search uses approved sources. Revoking a folder grant removes its saved embedding."},
+    {"id":"retention","project":"JARVIS","text":"Removing an individual embedding keeps the original source file on the host."},
+    {"id":"clipstral","project":"JARVIS","text":"Clipstral returns 1024-dimensional vectors for text, images and short videos on the configured encoder."},
+    {"id":"mobile","project":"JARVIS","text":"The four-gigabyte Gateway Chromebook is a lightweight client for desktop inference."},
+    {"id":"resources","project":"JARVIS","text":"Device measurements require an operator-selected battery counter and a temperature sensor."},
+    {"id":"provider-note","project":"JARVIS","text":"A new desktop inference experiment should be measured before changing the default provider."},
+    {"id":"screen","project":"JARVIS","text":"Record screenshot time and source before associating an observation with a proposed action."},
+    {"id":"checkpoint-early","project":"Fixture Relay","text":"Resume the integration rehearsal by wiring the gateway. Verification is a later stage."},
+    {"id":"checkpoint-current","project":"Fixture Relay","supersedes":"checkpoint-early","text":"The gateway is wired. Resume the integration rehearsal at the verification stage using a held-out sample job."},
+    {"id":"project-a","project":"Fixture Atlas","text":"The Atlas project uses port 4545 for its sample endpoint and a staging dashboard."},
+    {"id":"project-b","project":"Fixture Birch","text":"The Birch project uses port 9123 for its sample endpoint and dashboard."}
+  ],
+  "cases": [
+    {"id":"approved-pose","split":"development","project":"JARVIS","query":"stationary neural face dashboard sphere","required":["dashboard-approved"],"exclude":["dashboard-old"]},
+    {"id":"phone-start","split":"development","project":"JARVIS","query":"iPhone Safari dashboard startup","required":["startup"]},
+    {"id":"model-endpoints","split":"development","project":"JARVIS","query":"loopback server endpoint port","required":["millie-port","standard-port"],"exclude":["project-a","project-b"]},
+    {"id":"promotion","split":"development","project":"JARVIS","query":"held-out frozen regression promotion","required":["workflow"]},
+    {"id":"no-astronomy","split":"development","project":"JARVIS","query":"quasar luminosity","required":[]},
+    {"id":"grants","split":"development","project":"JARVIS","query":"folder grant revoking embedding","required":["evidence"]},
+    {"id":"recovery","split":"holdout","project":"JARVIS","query":"interrupted operation durable checkpoint procedure","required":["fleet"]},
+    {"id":"mutation","split":"holdout","project":"JARVIS","query":"mutation approval policy MCP tools","required":["permissions"]},
+    {"id":"two-source-files","split":"holdout","project":"JARVIS","query":"embedding source file removing folder","required":["evidence","retention"]},
+    {"id":"sensors","split":"holdout","project":"JARVIS","query":"temperature sensor battery counter measurements","required":["resources"]},
+    {"id":"scope","split":"holdout","project":"Fixture Atlas","query":"dashboard sample port","required":["project-a"],"exclude":["project-b","dashboard-approved"]},
+    {"id":"resume-latest","split":"holdout","project":"Fixture Relay","query":"resume gateway integration stage","required":["checkpoint-current"],"exclude":["checkpoint-early"]},
+    {"id":"no-rail","split":"holdout","project":"JARVIS","query":"locomotive timetable","required":[]}
+  ]
+}

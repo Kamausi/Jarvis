@@ -1,0 +1,170 @@
+{
+  "method": "Playwright HTML DOM load (browser file and localhost navigation blocked by administrator); Browser plugin skill absent. No policy was modified. HTTP integration tests use the real Node server separately.",
+  "views": [
+    {
+      "viewport": "mobile",
+      "width": 393,
+      "height": 852,
+      "deviceScaleFactor": 2,
+      "backend": "bust-canvas2d",
+      "framesAdvanced": 6,
+      "changedCorePixelFraction": 0.6791466597453534,
+      "detail": {
+        "title": "JARVIS OS \u2014 Emerald Neural Core \u00b7 Pass 51",
+        "core": {
+          "x": 22,
+          "y": 120.234375,
+          "width": 349,
+          "height": 432.25,
+          "top": 120.234375,
+          "right": 371,
+          "bottom": 552.484375,
+          "left": 22
+        },
+        "titleBounds": {
+          "x": 108.171875,
+          "y": 189.921875,
+          "width": 176.90625,
+          "height": 35.625,
+          "top": 189.921875,
+          "right": 285.078125,
+          "bottom": 225.546875,
+          "left": 108.171875
+        },
+        "titleColor": "rgb(210, 255, 244)",
+        "subtitleColor": "rgb(80, 255, 216)",
+        "overflow": false,
+        "canvases": 3,
+        "images": 0,
+        "cards": 3
+      },
+      "errors": [],
+      "warnings": [],
+      "interaction": "Dashboard > Open Chat dialog > Use in chat > Dashboard; animation resumed with three canvases"
+    },
+    {
+      "viewport": "pixel",
+      "width": 412,
+      "height": 892,
+      "deviceScaleFactor": 2,
+      "backend": "bust-canvas2d",
+      "framesAdvanced": 6,
+      "changedCorePixelFraction": 0.6640562144766552,
+      "detail": {
+        "title": "JARVIS OS \u2014 Emerald Neural Core \u00b7 Pass 51",
+        "core": {
+          "x": 22,
+          "y": 120.578125,
+          "width": 368,
+          "height": 467.53125,
+          "top": 120.578125,
+          "right": 390,
+          "bottom": 588.109375,
+          "left": 22
+        },
+        "titleBounds": {
+          "x": 112.75,
+          "y": 200.1171875,
+          "width": 186.53125,
+          "height": 37.546875,
+          "top": 200.1171875,
+          "right": 299.28125,
+          "bottom": 237.6640625,
+          "left": 112.75
+        },
+        "titleColor": "rgb(210, 255, 244)",
+        "subtitleColor": "rgb(80, 255, 216)",
+        "overflow": false,
+        "canvases": 3,
+        "images": 0,
+        "cards": 3
+      },
+      "errors": [],
+      "warnings": [],
+      "interaction": "Dashboard > Open Chat dialog > Use in chat > Dashboard; animation resumed with three canvases"
+    },
+    {
+      "viewport": "small-mobile",
+      "width": 360,
+      "height": 740,
+      "deviceScaleFactor": 1,
+      "backend": "bust-canvas2d",
+      "framesAdvanced": 8,
+      "changedCorePixelFraction": 0.6953237410071943,
+      "detail": {
+        "title": "JARVIS OS \u2014 Emerald Neural Core \u00b7 Pass 51",
+        "core": {
+          "x": 22,
+          "y": 119.28125,
+          "width": 316,
+          "height": 342.375,
+          "top": 119.28125,
+          "right": 338,
+          "bottom": 461.65625,
+          "left": 22
+        },
+        "titleBounds": {
+          "x": 102.8203125,
+          "y": 162.03125,
+          "width": 154.359375,
+          "height": 31.09375,
+          "top": 162.03125,
+          "right": 257.1796875,
+          "bottom": 193.125,
+          "left": 102.8203125
+        },
+        "titleColor": "rgb(210, 255, 244)",
+        "subtitleColor": "rgb(80, 255, 216)",
+        "overflow": false,
+        "canvases": 3,
+        "images": 0,
+        "cards": 3
+      },
+      "errors": [],
+      "warnings": [],
+      "interaction": "Dashboard > Open Chat dialog > Use in chat > Dashboard; animation resumed with three canvases"
+    },
+    {
+      "viewport": "desktop",
+      "width": 1366,
+      "height": 900,
+      "deviceScaleFactor": 1,
+      "backend": "bust-canvas2d",
+      "framesAdvanced": 7,
+      "changedCorePixelFraction": 0.608806531351182,
+      "detail": {
+        "title": "JARVIS OS \u2014 Emerald Neural Core \u00b7 Pass 51",
+        "core": {
+          "x": 473,
+          "y": 120.640625,
+          "width": 714,
+          "height": 474.609375,
+          "top": 120.640625,
+          "right": 1187,
+          "bottom": 595.25,
+          "left": 473
+        },
+        "titleBounds": {
+          "x": 716.1640625,
+          "y": 170.625,
+          "width": 227.671875,
+          "height": 45.875,
+          "top": 170.625,
+          "right": 943.8359375,
+          "bottom": 216.5,
+          "left": 716.1640625
+        },
+        "titleColor": "rgb(210, 255, 244)",
+        "subtitleColor": "rgb(80, 255, 216)",
+        "overflow": false,
+        "canvases": 3,
+        "images": 0,
+        "cards": 3
+      },
+      "errors": [],
+      "warnings": [],
+      "interaction": "Dashboard > Open Chat dialog > Use in chat > Dashboard; animation resumed with three canvases"
+    }
+  ],
+  "reducedMotion": "honored"
+}

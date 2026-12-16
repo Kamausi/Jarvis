@@ -1,0 +1,6 @@
+# Install the host-appropriate PyTorch build first (tested with torch 2.15.0+cpu).
+wsl-theta==1.0.2
+safetensors==0.8.0
+diffusers==0.43.0
+transformers==5.27.0
+huggingface-hub==2.7.0

@@ -1,8 +1,3 @@
-> [!IMPORTANT]
-> This branch contains a partial v15 import. The dashboard, browser modules and guides are available. The host, Android sources, speech data and full tests still require the [verified ZIP import](release/v15/README.md). The starter package.json does not run the v15 host.
->
-> Run `node release/v15/smoke.mjs` to check the available client. To preview it locally, run `python3 -m http.server 3000 --bind 127.0.0.1 --directory dist` and visit http://127.0.0.1:3000/.
-
 # JARVIS OS — Emerald neural core and local inference
 
 ## Version 15 · Autonomous core

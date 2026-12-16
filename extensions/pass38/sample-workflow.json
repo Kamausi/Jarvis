@@ -1,0 +1,21 @@
+{
+  "title": "Inspect local MCP server",
+  "steps": [
+    {
+      "id": "check_1",
+      "serverId": "demo_local",
+      "toolName": "get_info",
+      "args": {}
+    },
+    {
+      "id": "check_2",
+      "serverId": "demo_local",
+      "toolName": "get_info",
+      "args": {},
+      "verify": {
+        "pointer": "/ready",
+        "equals": true
+      }
+    }
+  ]
+}

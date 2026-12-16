@@ -1,0 +1,17 @@
+{
+  "version": "OpenGL ES 3.2 Mesa 25.0.7-2",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "shaders": "compiled and linked actual bundled sources",
+  "drawnPoints": 39000,
+  "attributes": [
+    "aPosition",
+    "aShade",
+    "aGrain",
+    "aLip",
+    "aMaterial"
+  ],
+  "nonzeroColorChannels": 181310,
+  "timeVaryingPixelFraction": 0.1143311085816777,
+  "glError": 0,
+  "note": "Software offscreen OpenGL ES, not a physical Android GPU or WebGL browser integration"
+}

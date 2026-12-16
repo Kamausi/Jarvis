@@ -1,0 +1,30 @@
+JARVIS on-device English speech recognition
+
+The following components use the Apache License, Version 2.0. A copy is
+included in VOSK-APACHE-2.0.txt (APACHE-2.0.txt in the source documentation).
+
+Vosk small US English model, version 0.15
+Copyright 2020 Alpha Cephei Inc
+https://alphacephei.com/vosk/models
+https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+https://ccoreilly.github.io/vosk-browser/models/vosk-model-small-en-us-0.15.tar.gz
+
+The weights and configuration are unchanged. The browser distribution is
+divided into en015-0.bin, en015-1.bin and en015-2.bin, in that order. The
+SHA-256 of their concatenation is
+f0b24bb92a48ca575b6a96500d6b543f0f079c573dfe85bbe16001fc0404e1d8.
+All 14 model files match those in the Alpha Cephei archive.
+
+vosk-browser 0.0.8 by Ciaran O'Reilly and contributors
+https://github.com/ccoreilly/vosk-browser
+https://registry.npmjs.org/vosk-browser/-/vosk-browser-0.0.8.tgz
+SHA-256 fd16fc7e64c935d7a79cf07c8f67d84232b6485376a59144af8a234979a9a4b4
+
+The JARVIS worker vosk-008.js uses the embedded Vosk WebAssembly engine from
+the above package. Its WASM bytes are unchanged. JARVIS adapted the worker
+and JavaScript bindings to use static functions, load and verify the three
+local files, cache only model data, keep audio in memory and transcribe
+individual utterances. The worker retains its third-party license notice.
+Vosk and Kaldi are upstream speech-recognition projects.
+https://github.com/alphacep/vosk-api
+https://github.com/kaldi-asr/kaldi

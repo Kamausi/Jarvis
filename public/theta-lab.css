@@ -1,0 +1,28 @@
+#thetaLab{min-width:0;max-width:100%;border:1px solid #476143;background:linear-gradient(135deg,#17261e,#121912 70%);color:#eff6e9;line-height:1.45;font-size:16px;overflow-wrap:anywhere}
+#thetaLab h3{font-size:18px;letter-spacing:-.45px;line-height:1.2;flex:1;min-width:145px;margin:0;color:#ecf8e8}
+#thetaLab .wt-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#thetaLab .wt-badge{color:#79efc0;font-size:12px;font-weight:700;letter-spacing:.7px}
+#thetaLab .wt-help{font-size:15px;color:#c1cebf;margin:12px 0}
+#thetaLab .wt-meta,#thetaStatus{font-size:14px;color:#acbba9;line-height:1.4}
+#thetaLab .wt-btn,#thetaLab select{margin:0;max-width:100%;min-width:0;border:1px solid #465d41;border-radius:11px;background:#203024;color:#e0efdc;min-height:44px;padding:10px 12px;font-size:14px;font-weight:650;cursor:pointer}
+#thetaLab .wt-btn{flex:1 0 auto}
+#thetaLab .wt-btn.wt-main{color:#102011;background:#c2f68e;border-color:#c2f68e}
+#thetaLab .wt-btn:disabled{opacity:.55;cursor:wait}
+#thetaLab :is(button,summary,select):focus-visible{outline:2px solid #77efc1;outline-offset:3px}
+#thetaLab .wt-result{padding:12px;border:1px solid #30452c;border-radius:14px;background:#0c140e;margin:12px 0}
+#thetaLab label{margin-top:12px;color:#c5d8be;display:block;font-size:14px}
+#thetaLab select{width:100%;display:block;margin:5px 0 10px;font-size:16px;white-space:nowrap;text-overflow:ellipsis}
+#thetaLab .wt-heading{color:#b9ccad;font-size:14px;margin-top:16px}
+#thetaLab .wt-match{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;width:100%;padding:12px 0;background:none;border:0;text-align:left;color:#e2f0df;font-size:16px;cursor:pointer;line-height:1.25}
+#thetaLab .wt-match b{color:#80f3c0;font-variant-numeric:tabular-nums}
+#thetaLab .wt-match i{height:5px;background:#273829;grid-column:1/-1;border-radius:5px;overflow:hidden}
+#thetaLab .wt-match i span{display:block;height:100%;background:linear-gradient(90deg,#88c769,#71efbd)}
+#thetaLab .wt-match small{color:#adbea7;font-size:13px;grid-column:1/-1}
+#thetaLab .wt-hash{font:13px/1.55 ui-monospace,monospace;word-break:break-all;color:#bed4bb}
+#thetaLab details{border-top:1px solid #354831}
+#thetaLab summary{cursor:pointer;color:#d9ebb8;font-weight:600;font-size:15px;padding:12px 0;min-height:44px}
+#thetaLab progress{max-width:60%;accent-color:#79efc0}
+#thetaStatus:not(:empty){color:#bcf2bf;margin:12px 0}
+#thetaLab .wt-tools{margin:12px 0}
+#thetaLab .wt-host .wt-btn{margin-bottom:6px}
+#thetaLab input[hidden]{display:none!important}
